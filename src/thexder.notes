@@ -1,0 +1,3082 @@
+# Notas de Thexder. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x4000 0x4004 cabecera "AB" y la direccion de INIT, 0x4004. Los doce bytes que otros cartuchos dedican a CALL, DEVICE y BASIC son aqui programa y texto
+D 0x4006 0x4057 saludo " MADE BY WAO ISEE   SPECIAL THANKS - M.MIYAMOTO JEMINI JAN  LUNARIAN PAL PAC MOO ". Ninguna instruccion lo lee
+F 0x4006 27
+D 0x4156 0x4166 sprites_del_escudo Cuatro sprites de Y, X, dibujo y color: arriba y abajo, a los dos lados. La Y la pone 0x5674
+D 0x47A4 0x47B2 clases_al_empezar La clase de las 14 fichas que no son de enemigos: cinco estallidos, el primer trozo del laser, otros siete y el final
+D 0x47B2 0x4825 enemigos_por_nivel Que tipos de enemigo carga cada nivel, acabados en FF. Ocho listas: el 3 y el 4 comparten la suya, y el 5 y el 6 tambien
+D 0x4825 0x4889 niveles Diez niveles de cinco direcciones: vueltas que faltan para los perseguidores (FFFF: 73 minutos), tipos, columnas, lista de enemigos y trozos
+F 0x4825 w5
+D 0x4971 0x4985 rutina_por_clase 0 libre, 1 robot, 2 laser, 3 laser que sigue, 4 laser del centro, 5 enemigo, 6 transformandose, 7 avion, 8 estallido, 9 perseguidor
+F 0x4971 w5
+D 0x4A72 0x4A7A tipos_fuertes 25, 26, 17 y 1F, los que se mueven a su manera cuando aguantan 99 golpes; y como, contado desde el final: 3 para cualquier otro y para el 1F, 3, 1 y 2
+D 0x4B40 0x4B47 ficha_de_thexder Dibujo 4, color 0, seis pasos, una vuelta por paso, tamano 4 x 3 y figuras en 0x5474
+D 0x4BDA 0x4BEC tabla_de_direcciones Del 0, abajo a la izquierda, al 8, arriba a la derecha
+F 0x4BDA w9
+D 0x546E 0x547A figuras_de_andar Seis hacia la izquierda y seis hacia la derecha
+F 0x546E 6
+D 0x547A 0x5482 figuras_de_girar De izquierda a derecha y de derecha a izquierda
+F 0x547A 4
+D 0x5482 0x548B rumbo_por_direccion Que rumbo es cada una de las nueve direcciones del mando. 8: ninguno
+D 0x548B 0x54C5 figuras_de_thexder Donde esta cada una de las 29: ocho de avion, seis de andar a cada lado, dos agachado, dos girando, cuatro cambiando de forma y los restos
+F 0x548B w8
+D 0x54C5 0x54D4 figuras_con_color Las quince que llevan sus colores detras; las demas usan los de la de antes, en espejo
+D 0x556E 0x5584 figuras_de_transformarse De robot a avion, a la izquierda y a la derecha; de avion a robot, a la izquierda y a la derecha
+D 0x573C 0x5780 tabla_de_puntos Diecisiete premios en decimal, el byte bajo primero; el marcador les pone un cero detras: 10, 100, 160, 200... 10000 y 100000
+F 0x573C 4
+D 0x5780 0x5784 puntos_maximos 99999999
+D 0x5880 0x5888 puntas_de_barra De nada a siete puntos encendidos por la izquierda
+D 0x58D8 0x58DE letras_del_escudo Llena y vacia; "FF", y "N" con un hueco: SHIELD OFF y SHIELD ON
+F 0x58D8 2
+D 0x5960 0x5968 puntas_del_escudo Encendidos por la derecha
+D 0x5A16 0x5A72 figuras_por_tipo Donde estan las figuras de cada uno de los 46 tipos de enemigo
+F 0x5A16 w8
+D 0x5A72 0x5ACE premio_por_tipo Dos bytes por tipo. Primero: energia que da (media cifra alta) y lo que sube el tope (baja). Segundo: puntos, en 0x573C; y si el bit 4 vale 1, va disfrazado de pared hasta el primer golpe
+F 0x5A72 2
+D 0x5ACE 0x5B0A figuras_de_los_enemigos Media cifra alta, vueltas por figura; baja, cuantas; y detras, cada una (en letras: de cuatro en cuatro)
+D 0x5B8E 0x5BA0 maneras_de_moverse Nueve: quieto, diagonal hacia Thexder, cayendo, hacia el centro, volando, dos veces andando con caida, al azar y otra vez hacia el centro
+F 0x5B8E w9
+D 0x5C4C 0x5C55 direccion_por_rumbo Del rumbo (0 derecha, contra el reloj) a la direccion del mando. 8: ninguna
+D 0x5C55 0x5C5E dibujo_por_rumbo Los del tipo 0, desde la letra 10
+D 0x5C9C 0x5CA4 lados_por_rumbo Que bits de "alrededor" tienen que estar libres para ir en cada rumbo
+D 0x5CE5 0x5CF1 rumbos_hacia Tres por cuadrante: de lado, en diagonal y de alto
+F 0x5CE5 3
+D 0x5D30 0x5D42 movimientos_del_enemigo Una rutina por direccion, en el orden del mando
+F 0x5D30 w9
+D 0x5DA8 0x5DAD figuras_del_estallido
+D 0x5F7D 0x5F8F texto_nivel_completado "LEVEL 00 COMPLETED". Los dos ceros se cambian en la RAM
+F 0x5F7D 18
+D 0x5F8F 0x5FDF textos_de_enhorabuena Tres direcciones y tres textos: cuantas letras, sitio en la VRAM y las letras
+D 0x60A3 0x60AC texto_game_over
+D 0x60AC 0x6105 restos_de_thexder Comprimido: 96 bytes de dibujo y 96 de color. La figura 1C
+D 0x62D7 0x62E7 pendientes_del_laser Los limites entre una inclinacion y la siguiente, por 256: 13, 38, 64, 92, 121, 153, 190 y 232
+F 0x62D7 w8
+D 0x62E7 0x6309 bocas_del_laser Dos puntos del sprite, Y y X en medias cifras, para mirar si toca
+F 0x62E7 2
+D 0x6364 0x63A4 laser_del_avion Ocho bytes por rumbo: Y, X, dibujo, avance en Y, avance en X, dos puntos para mirar si toca y uno de relleno
+F 0x6364 8
+D 0x6584 0x658E fichas_de_estallidos Las cinco: E860, E880, E8A0, E8C0 y E8E0
+F 0x6584 w5
+D 0x6728 0x673E lista_de_textos Tres del marcador, cinco lineas del logotipo y los tres de la portada
+F 0x6728 w11
+D 0x673E 0x6855 textos Cuantas letras, sitio en la VRAM y las letras. H y Q juntas son "H.", y S y Q, "S."
+D 0x6855 0x685E registros_repetidos Los mismos ocho bytes que 0x6A16 y un F3. Ninguna instruccion los lee
+D 0x6A16 0x6A1E registros_del_vdp Del 0 al 7: SCREEN 2, sprites de 16 x 16, nombres en 0x3800, colores en 0x2000, sprites en 0x3B00 y 0x1800
+D 0x6A1E 0x6A41 sprites_del_laser Numero de sprite y del que va en espejo; 0, ninguno. FF cierra
+F 0x6A1E 2
+D 0x6D7F 0x73E4 dibujos_de_thexder Comprimidos: 2448 bytes
+D 0x73E4 0x745E dibujo_avion_abajo Comprimido: 72 de dibujo y 72 de color
+D 0x745E 0x74E8 donde_estan_los_enemigos Tres bytes por tipo: dos bits por dibujo (1 tal cual, 2 tambien en espejo, 3 tambien cabeza abajo) y su direccion ya descomprimido
+F 0x745E 3
+D 0x74E8 0x7692 sprites Comprimidos con 55 de marca: 800 bytes; dieciseis del laser en ocho inclinaciones y otros para los estallidos y el escudo
+D 0x7692 0x78B8 letras Comprimidas: 159 letras, con el logotipo dentro
+D 0x78B8 0x79E4 colores_de_las_letras
+D 0x79E4 0x8C70 dibujos_de_los_enemigos Comprimidos: 2688 bytes de dibujo y 2688 de color
+D 0x8C70 0x8E1F suelos_y_paredes Comprimidos: tres letras por nivel, 240 bytes de dibujo y 240 de color
+D 0x8E1F 0x8EB3 columnas_nivel_1 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0x8EB3 0x9097 trozos_nivel_1 55 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0x9097 0x91FC enemigos_nivel_1 138, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0x91FC 0x929D columnas_nivel_2 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0x929D 0x9421 trozos_nivel_2 46 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0x9421 0x952B enemigos_nivel_2 97, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0x952B 0x95F9 columnas_nivel_3 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0x95F9 0x95FA relleno_95f9 Un byte que no lee nadie
+D 0x95FA 0x97ED trozos_nivel_3 62 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0x97ED 0x9951 enemigos_nivel_3 107, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0x9951 0x99EB columnas_nivel_4 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0x99EB 0x9C27 trozos_nivel_4 60 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0x9C27 0x9DCC enemigos_nivel_4 141, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0x9DCC 0x9EF5 columnas_nivel_5 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0x9EF5 0xA34F trozos_nivel_5 119 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0xA34F 0xA404 enemigos_nivel_5 50, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0xA404 0xA4EC columnas_nivel_6 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0xA4EC 0xA80E trozos_nivel_6 86 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0xA80E 0xA905 enemigos_nivel_6 73, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0xA905 0xA9F0 columnas_nivel_7 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0xA9F0 0xACE0 trozos_nivel_7 79 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0xACE0 0xAE9C enemigos_nivel_7 118, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0xAE9C 0xAF84 columnas_nivel_8 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0xAF84 0xB20A trozos_nivel_8 69 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0xB20A 0xB328 enemigos_nivel_8 89, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0xB328 0xB45C columnas_nivel_9 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0xB45C 0xB8F6 trozos_nivel_9 122 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0xB8F6 0xB9CD enemigos_nivel_9 63, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0xB9CD 0xB9F2 columnas_nivel_10 Que trozo va en cada una de las 480 columnas; FF, trozo y cuantas veces
+D 0xB9F2 0xBA17 trozos_nivel_10 8 trozos de columna de 11 bytes: 44 letras de dos bits. 5x repite la letra x
+D 0xBA17 0xBA9C enemigos_nivel_10 37, en cuatro listas: fila, columna, tipo y golpes con manera de moverse; FF, valor y cuantos
+D 0xBB27 0xBB43 ordenes_de_la_musica Catorce, de la 80 a la 8D
+F 0xBB27 w7
+D 0xBCF5 0xBD0D periodos Las doce notas de la octava mas baja
+F 0xBCF5 w6
+D 0xBD2A 0xBD38 lista_de_sonidos Los siete. El 1 y el 3 son el mismo
+F 0xBD2A w7
+D 0xBD38 0xBD47 duraciones De E0 a EE, en pasos
+D 0xBD47 0xBD4D lista_de_envolventes
+F 0xBD47 w3
+D 0xBD4D 0xBD9E envolventes Tres curvas de volumen; 80 las cierra
+D 0xBD9E 0xBF38 musica_de_la_partida Tres voces
+D 0xBF38 0xBF55 sonido_laser Voz 3, sobre la musica
+D 0xBF55 0xBF67 sonido_golpe Voz 4, con ruido
+D 0xBF67 0xBFD9 musica_game_over Tres voces. Los primeros compases del Claro de luna, en si bemol menor (el original va en do sostenido menor)
+D 0xBFD9 0xBFED sonido_escudo
+D 0xBFED 0xC000 sonido_golpe_con_escudo
+D 0xBD0D 0xBD0E ret_suelto Un C9 (RET) al que no llega nadie
+B 0x4004 ===== ARRANQUE Y BUCLE PRINCIPAL =====
+L 0x4004 init INIT: la BIOS salta aqui al encender. Detras hay un saludo de los autores, y por eso salta
+C 0x4004 por encima del saludo
+L 0x4057 arranca
+C 0x4057 nada de interrupciones hasta tener el gancho puesto
+C 0x4058 pila provisional, debajo de las variables
+C 0x405B el codigo de JP
+C 0x405D H.KEYI: lo primero que hace la BIOS en cada interrupcion
+C 0x4060 la rutina de cada cuadro
+C 0x4066 la segunda mitad del cartucho, a la vista en 0x8000
+C 0x4069 a oscuras mientras se prepara
+C 0x406C el cambio de ranura la deja como estaba: por si acaso
+C 0x406D 13 KB de RAM a cero, de C000 a F37F
+C 0x4070 copiarse a si mismo desplazado un byte
+C 0x4076 el cero que se repite
+C 0x407A la pila buena: HL ha acabado en F37F
+C 0x407B pantalla en blanco
+C 0x407E tres textos: la barra de energia y las dos lineas del marcador
+C 0x4080 empieza por el primer texto
+C 0x4083 los textos
+L 0x4086 partida_nueva Aqui se vuelve tras GAME OVER
+C 0x4086 registros del VDP, letras y sprites
+C 0x4089 calla la musica
+C 0x408C y todas las voces
+C 0x408F la portada; vuelve al pulsar el disparo
+C 0x4092 carga el nivel que diga F2D8
+C 0x4095 las 42 fichas de enemigos empiezan en E320
+C 0x4098 el laser empezara a buscar por la primera
+C 0x409B columna 4 del plano
+C 0x409E columna de la izquierda de la pantalla
+C 0x40A1 fila 2
+C 0x40A3 fila de arriba de la pantalla
+C 0x40A6 energia de salida: 100
+C 0x40A9 la energia
+C 0x40AC las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x40AF nadie ha muerto todavia
+L 0x40B1 vuelta Una vuelta del juego dura cuatro interrupciones: 15 por segundo
+C 0x40B1 que pueda entrar la interrupcion
+C 0x40B4 interrupciones que van en esta vuelta
+C 0x40B7 cuantas han pasado
+C 0x40B8 hacen falta cuatro
+C 0x40BC y a contar otra vez
+C 0x40BE con el escudo puesto se gasta tiempo de escudo
+L 0x40C7 vuelta_sigue
+C 0x40C7 marca para que los enemigos se pinten una sola vez por vuelta
+C 0x40CC mueve a Thexder, el laser y los enemigos
+C 0x40CF la zona de juego, a la pantalla
+C 0x40D2 lo que toca a Thexder le quita energia
+C 0x40D5 ha llegado al final del nivel?
+C 0x40D8 lo que hay que sumar o quitar a la energia en esta vuelta
+C 0x40DB se aplica y se pinta la barra
+C 0x40DE cero: ya esta apuntado
+C 0x40E1 la cuenta de vueltas del juego
+C 0x40E4 la cuenta de vueltas marca el ritmo de los enemigos
+C 0x40E5 STOP para el juego
+C 0x40E8 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x40EB bit 1: se acabo la energia, o ESC y Q
+C 0x40ED explosion y GAME OVER
+L 0x40F2 pausa STOP detiene el juego y otro STOP lo sigue
+C 0x40F2 STOP: bit 4, pulsado; bit 0, sin atender
+C 0x40F5 se acaba de pulsar STOP?
+C 0x40F7 no hay pausa
+L 0x40F8 pausa_suelta
+C 0x40F8 espera a que se suelte STOP
+C 0x40FC pulsacion atendida
+L 0x40FE pausa_espera
+C 0x40FF si se ha usado el truco
+C 0x4102 el truco solo vale una vez por partida
+C 0x4106 W, A, O y SELECT a la vez?
+C 0x4109 lo ha apuntado?
+C 0x410D cinco veces
+L 0x410F regala_energia
+C 0x4110 100 de energia cada vez, sin pasar del tope
+C 0x4112 a la barra
+L 0x4118 pausa_mira
+C 0x4119 otro STOP?
+C 0x411B sigue parado
+C 0x411F las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x4122 si se pulso ESC con Q en la pausa, no cuenta
+L 0x4125 haz_tablas_de_filas Multiplicar por 36 y por 120, ya hecho
+C 0x4125 donde empieza cada fila de la zona de juego
+C 0x412B 36 letras por fila
+C 0x412E 21 filas
+C 0x4133 donde empieza cada fila del plano
+C 0x4139 120 bytes por fila
+C 0x413C 44 filas
+L 0x413E haz_tabla
+C 0x413F una direccion por fila, el byte bajo primero
+C 0x4145 la fila siguiente
+C 0x414A los cuatro sprites del escudo
+C 0x414D los sprites del escudo
+C 0x4153 dieciseis bytes, de la ROM a la RAM
+B 0x4166 ===== DEL PLANO A LA PANTALLA =====
+L 0x4166 despliega El trozo de plano que se ve, de 2 bits por letra a un byte por letra
+C 0x4166 Thexder ha cambiado de figura?
+C 0x416C sus dibujos, en los tercios donde esta
+L 0x4171 despliega_mira
+C 0x4171 lo que ha hecho Thexder en esta vuelta
+C 0x4174 ha subido o bajado: puede haber cambiado de tercio
+L 0x417B despliega_ya
+C 0x417B columna de la izquierda
+C 0x417F entre cuatro: hay cuatro letras en cada byte
+C 0x4187 fila de arriba de la pantalla
+C 0x418A dos bytes por entrada en la tabla
+C 0x418B donde empieza esa fila en el plano
+C 0x4197 el plano, en CE58
+C 0x419B la zona de juego desplegada
+C 0x419F 21 filas
+L 0x41A1 despliega_fila
+C 0x41A2 nueve bytes: 36 letras
+L 0x41A4 despliega_byte
+C 0x41A7 la primera letra, en los dos bits altos
+C 0x41A9 tres giros la bajan a los bits 0 y 1
+C 0x41B0 la segunda
+C 0x41B9 la tercera
+C 0x41C0 la cuarta
+C 0x41C8 de una fila del plano a la siguiente
+L 0x41D0 marca_tercios Los dibujos de Thexder se copian solo en los tercios de la pantalla que pisa
+C 0x41D0 su fila en la pantalla
+C 0x41D3 arriba: primer tercio y segundo
+C 0x41D9 abajo: segundo y tercero
+C 0x41DB en medio: basta con el segundo
+L 0x41DF tercios_arriba
+L 0x41E3 tercios_abajo
+L 0x41E5 tercios_apunta
+C 0x41E5 que tercios hay que refrescar; bit 7, esta explotando
+C 0x41E8 sin tocar el bit 7, que es que Thexder esta explotando
+C 0x41EB que tercios hay que refrescar; bit 7, esta explotando
+L 0x41EF pinta_zona 21 filas de 31 letras, de la RAM a la tabla de nombres
+C 0x41EF que no entre la interrupcion en medio
+C 0x41F2 la tabla de nombres
+C 0x41F8 el puerto de datos del VDP, segun la BIOS
+C 0x41FC las letras que sobran por la izquierda
+C 0x4204 la zona de juego desplegada
+C 0x4208 21 filas
+L 0x420A pinta_fila
+C 0x420B la primera columna, siempre vacia
+C 0x420F 31 letras
+L 0x4212 pinta_letra
+C 0x4212 una letra
+C 0x4219 las que no se ven
+C 0x4221 ya puede entrar la interrupcion
+L 0x4225 situa Donde cae un objeto en la pantalla. Vuelve con acarreo si se sale por un lado
+C 0x4225 de momento, fuera
+C 0x4229 columna de la izquierda de la pantalla
+C 0x422D su columna en el plano
+C 0x4231 menos la de la izquierda de la pantalla
+C 0x4233 se ha quedado atras
+C 0x4235 mas de 32 columnas
+C 0x423E la columna en la pantalla
+C 0x4242 fila de arriba de la pantalla
+C 0x4246 su fila en el plano
+C 0x424A por encima de la pantalla
+C 0x424C su Y
+C 0x424F por debajo
+C 0x4257 la tabla de filas
+L 0x425E situa_direccion
+C 0x425E la zona de juego: 21 filas de 36 letras
+C 0x4263 las letras que sobran por la izquierda
+C 0x426C dentro
+C 0x4270 su direccion en la zona de juego
+L 0x4273 situa_en_columna
+C 0x4273 sin acarreo
+L 0x4275 situa_fuera
+L 0x4277 situa_encima
+C 0x4278 una fila por encima todavia asoma
+C 0x427A la fila anterior a la primera
+L 0x427F borra_del_plano Quita del plano las 2 x 2 letras de un enemigo
+C 0x427F borrar
+L 0x4283 pon_en_el_plano Marca en el plano las 2 x 2 letras de un enemigo: para todo lo demas es pared
+C 0x4283 marcar
+L 0x4285 cambia_el_plano
+C 0x4285 donde esta en el plano
+L 0x428A busca_en_el_plano Byte del plano y letra dentro de el (0 a 3) de un objeto
+C 0x428A su fila
+C 0x428D dos bytes por fila
+C 0x428E donde empieza cada fila del plano
+C 0x4298 el plano
+C 0x429D su columna
+C 0x42A1 los dos bits bajos: que letra dentro del byte
+C 0x42A4 y entre cuatro
+C 0x42AD para quien borra despues
+C 0x42B0 que letra dentro del byte
+L 0x42B4 marca_2x2
+C 0x42B8 marcar o borrar?
+C 0x42BC dos letras con un 3
+L 0x42C3 marca_corre
+C 0x42C3 en la segunda fila la mascara ya esta hecha
+C 0x42C7 una letra a la derecha
+L 0x42D3 marca_con_la_misma
+C 0x42D3 un sitio de paso
+L 0x42D6 marca_junta
+C 0x42D8 se suma a lo que haya
+L 0x42DF borra_2x2
+C 0x42DF dos letras con un 0
+L 0x42E6 borra_corre
+C 0x42EA que entren unos por la izquierda
+C 0x42F0 otra vez: son dos bits por letra
+L 0x42F8 borra_con_la_misma
+C 0x42F8 un sitio de paso
+L 0x42FB borra_junta
+C 0x42FD deja solo lo de alrededor
+L 0x4302 marca_guarda
+C 0x4302 la mascara, para la segunda fila
+C 0x430C ya van las dos
+C 0x430D la fila de abajo
+C 0x4311 en la segunda no hay que preparar la mascara
+C 0x4313 en el plano
+L 0x4316 pon_pagina_2 La ranura del cartucho, tambien en 0x8000-0xBFFF
+C 0x4317 que ranura hay en cada pagina
+C 0x431A la de la pagina 1, donde esta el cartucho
+C 0x4321 EXPTBL: esta ampliada?
+C 0x4326 no lo esta
+C 0x432A SLTTBL esta cuatro bytes mas alla
+C 0x432F la subranura de la pagina 1
+L 0x4332 pon_pagina_2_ya
+C 0x4332 la pagina 2
+B 0x4339 ===== LA INTERRUPCION =====
+L 0x4339 interrupcion Cada cuadro, desde H.KEYI
+C 0x4339 tira la vuelta a la BIOS: de aqui se sale con los registros que ella guardo
+C 0x433A lee el estado del VDP para que la pueda haber otra vez
+C 0x433D sin mas interrupciones mientras se escribe en la VRAM
+C 0x4340 copia del registro 1 y permiso para la interrupcion
+C 0x4343 bit 2: el juego esta usando la VRAM
+C 0x4345 entonces, solo la musica
+C 0x4348 un cuadro si y otro no
+C 0x434F el color de las explosiones
+C 0x4353 de 2 a 15
+C 0x4357 ni transparente ni negro
+L 0x435B parpadeo_pon
+C 0x435B el color que va cambiando
+C 0x435E el color de los 13 sprites
+L 0x4366 parpadeo_uno
+L 0x436A pon_sprites
+C 0x436A la tabla de sprites
+C 0x4370 cuenta de cuadros
+C 0x4374 un cuadro en un orden y otro al reves: si hay mas de cuatro por linea, parpadean en vez de faltar
+C 0x4378 del primero al ultimo: explosiones y laser
+L 0x437F pon_sprites_todos
+C 0x437F el puerto de datos del VDP
+C 0x4383 trece fichas
+L 0x4385 pon_sprite
+C 0x4385 sus marcas
+C 0x4388 esta en marcha?
+C 0x438C es de letras, no de sprite
+C 0x4390 su Y
+C 0x4393 el VDP la pinta una linea mas abajo
+C 0x4394 D0 cerraria la lista
+C 0x439A su X
+C 0x43A1 su dibujo
+C 0x43A8 su color
+C 0x43AB da tiempo al VDP
+L 0x43AF pon_sprite_otro
+C 0x43B3 cuenta de cuadros
+C 0x43B6 el escudo, detras
+L 0x43BD pon_sprites_al_reves
+C 0x43BD empieza por el ultimo
+C 0x43C1 hacia atras
+C 0x43C4 el escudo, delante
+L 0x43C9 pon_escudo
+C 0x43C9 los cuatro sprites del escudo
+C 0x43CD FF: no hay escudo
+C 0x43CF veinte bytes, de dos en dos con una pausa
+L 0x43D1 pon_escudo_byte
+C 0x43D1 Y, X, dibujo y color
+C 0x43D3 da tiempo al VDP
+L 0x43E0 interrupcion_resto
+C 0x43E0 cierra la lista de sprites
+C 0x43E4 la figura de Thexder, si ha cambiado
+C 0x43E7 STOP, y ESC con Q
+C 0x43EA copia del registro 1 y permiso para la interrupcion
+C 0x43EF salta a la instruccion siguiente: no hace nada
+L 0x43F1 interrupcion_musica
+C 0x43F1 un paso de musica
+C 0x43F4 una mas
+C 0x43F8 vuelve a dejar pasar las interrupciones
+C 0x43FB los registros, en el orden en que los guardo la BIOS
+C 0x4403 y los otros
+C 0x440A al sitio donde se corto el juego
+L 0x440B mira_stop
+C 0x440B fila 7: STOP, ESC y SELECT
+C 0x4411 STOP: bit 4, pulsado; bit 0, sin atender
+C 0x4414 STOP
+C 0x4418 ya estaba pulsado: no cuenta otra vez
+C 0x441F bit 4: sigue pulsado
+C 0x4421 bit 0: se acaba de pulsar
+L 0x4423 mira_abandona
+C 0x4423 STOP: bit 4, pulsado; bit 0, sin atender
+C 0x4426 ESC
+C 0x4429 fila 4
+C 0x442E Q
+C 0x4431 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x4434 con las dos, fin de la partida
+L 0x4437 stop_suelto
+B 0x443B ===== THEXDER Y LOS ENEMIGOS, EN LETRAS =====
+L 0x443B pinta_objetos Sobre la zona de juego desplegada
+C 0x443B empieza por Thexder
+L 0x443F pinta_objeto
+C 0x443F su clase
+C 0x4442 la primera explosion: ya no hay mas de letras
+C 0x4445 sus marcas
+C 0x4448 en marcha, de letras y dentro de la pantalla
+C 0x444E donde cae
+C 0x4451 donde cae, la parte alta
+C 0x4454 alto y ancho, media cifra cada uno
+C 0x4458 el ancho
+C 0x445E el alto
+C 0x4469 sus puntos, y si va disfrazado
+C 0x446C disfrazado de pared?
+C 0x4474 el tipo 2A es el trozo de pared
+C 0x4476 desde que letra estan los dibujos de cada tipo
+C 0x447D se pinta como pared
+L 0x4480 pinta_su_dibujo
+L 0x4483 pinta_objeto_fila
+L 0x4485 pinta_objeto_letra
+C 0x4485 letras seguidas
+C 0x448C la fila de abajo
+L 0x4493 pinta_objeto_otro
+C 0x4493 32 bytes por ficha
+L 0x449B sube_figura La figura de Thexder va siempre en las letras 04 a 0F: al cambiar, se copian sus dibujos y colores
+C 0x449B que tercios hay que refrescar; bit 7, esta explotando
+C 0x449E esta explotando: no
+C 0x44A1 algun tercio pendiente?
+C 0x44A4 la figura
+C 0x44A8 donde esta cada una
+C 0x44B6 letra 04 del segundo tercio
+C 0x44BC que tercios hay que refrescar; bit 7, esta explotando
+C 0x44BF y los otros que toquen
+C 0x44C2 que tercios hay que refrescar; bit 7, esta explotando
+C 0x44C5 el primero
+C 0x44C9 el tercero
+L 0x44CE sube_al_primero
+C 0x44CF letra 04 del primer tercio
+L 0x44D4 sube_al_tercero
+C 0x44D5 letra 04 del tercer tercio
+L 0x44DA sube_figura_a
+C 0x44DF 72 bytes el avion, 96 el robot
+L 0x44E2 sube_dibujos
+C 0x44E8 los colores estan 0x2000 mas alla
+C 0x44F0 la figura de Thexder
+C 0x44F3 el avion hacia abajo tiene los suyos aparte
+C 0x44F7 los colores del avion hacia abajo
+L 0x44FC sube_mira_colores
+C 0x44FD estas figuras llevan sus colores detras
+C 0x4508 las que miran al otro lado usan los de la figura anterior, tambien al reves
+C 0x4512 72 bytes, tres filas
+C 0x4516 el robot, cuatro
+L 0x451A sube_tres
+L 0x451C sube_colores_espejo
+C 0x451C de derecha a izquierda: la tercera letra...
+L 0x4522 sube_color_3
+C 0x4522 ocho lineas
+C 0x4527 vuelve atras
+L 0x452B sube_color_2
+C 0x452B ...la segunda
+L 0x4534 sube_color_1
+C 0x4534 ...y la primera
+C 0x4538 la fila siguiente
+L 0x453E sube_colores
+C 0x453E bytes de la figura: 72 o 96
+L 0x4542 sube_colores_byte
+B 0x4548 ===== UTILIDADES =====
+L 0x4548 borra_fichas Todas menos la de Thexder
+C 0x4548 la primera ficha de enemigo
+C 0x454B la primera ficha de enemigo, un byte mas alla
+L 0x4553 borra_todo
+C 0x4553 la ficha de Thexder: su clase
+C 0x4556 1792 bytes
+L 0x455C borra_fichas_ya
+L 0x4560 para_fichas Las 56 fichas, libres y sin marcas
+C 0x4560 56 fichas
+C 0x4562 la de Thexder no
+L 0x4568 para_ficha
+C 0x4568 sin clase
+C 0x456B sin marcas
+C 0x4570 D0: la lista de sprites, vacia
+C 0x4572 la tabla de sprites
+C 0x4578 todas iguales
+C 0x457C su color: a cero
+L 0x4580 borra_pantalla
+C 0x4581 toda la tabla de nombres
+C 0x4587 todas iguales
+L 0x458A borra_zona Las 21 filas de la zona de juego: el marcador se queda
+C 0x4591 todas iguales
+L 0x4594 espera Un rato por cada unidad de E
+C 0x4596 5000 vueltas
+L 0x4599 espera_vuelta
+C 0x4599 cuenta hasta cero
+C 0x45A0 E veces
+L 0x45A4 lee_mando Cursores, espacio y SHIFT, o la palanca y los dos botones de cualquiera de los puertos
+C 0x45A4 que la BIOS no toque el PSG a la vez
+C 0x45A9 puerto 1
+C 0x45B0 palanca y botones
+C 0x45B6 puerto 2
+C 0x45C0 vale lo que se pulse en cualquiera
+C 0x45C2 fila 6
+C 0x45C7 SHIFT: boton B
+L 0x45CD mando_fila_8
+C 0x45CD fila 8: cursores y espacio
+C 0x45D2 espacio: boton A
+L 0x45D8 mando_arriba
+L 0x45DE mando_abajo
+L 0x45E4 mando_izquierda
+L 0x45EA mando_derecha
+L 0x45F0 mando_direccion
+C 0x45F0 4: en el centro
+C 0x45F6 arriba suma uno
+L 0x45F8 mando_resta_abajo
+C 0x45FC abajo resta uno
+L 0x45FE mando_suma_derecha
+C 0x4602 derecha suma tres
+L 0x4604 mando_resta_izquierda
+C 0x4608 izquierda resta tres
+L 0x460A mando_guarda
+C 0x460A de 0 (abajo a la izquierda) a 8 (arriba a la derecha)
+C 0x460E los botones y direcciones, a 0 lo pulsado
+C 0x4611 ya puede entrar la interrupcion
+L 0x4614 pinta_dos_cifras
+C 0x4616 de diez en diez
+L 0x4618 dos_cifras_resta
+C 0x461E la cifra 0
+C 0x4621 las decenas
+C 0x4627 las unidades
+L 0x462A sin_interrupcion El registro 1 del VDP sin el bit 5
+C 0x462C copia del registro 1 y permiso para la interrupcion
+C 0x462F conserva pantalla apagada o encendida
+C 0x4631 pantalla apagada, sin interrupcion y sprites de 16 x 16
+L 0x4637 pon_registro_1
+L 0x463D con_interrupcion
+C 0x463F copia del registro 1 y permiso para la interrupcion
+C 0x4644 lo mismo con la interrupcion
+L 0x464C apaga_pantalla
+C 0x464C copia del registro 1 y permiso para la interrupcion
+C 0x464F y que las otras dos lo sepan
+C 0x4651 copia del registro 1 y permiso para la interrupcion
+L 0x4657 enciende_pantalla
+C 0x4657 copia del registro 1 y permiso para la interrupcion
+C 0x465C copia del registro 1 y permiso para la interrupcion
+L 0x4662 lee_vram Nadie la llama
+C 0x4662 que la interrupcion no toque el VDP mientras tanto
+C 0x4665 un byte de la VRAM
+L 0x466A escribe_vram Un byte, con la interrupcion cerrada
+C 0x466A que la interrupcion no toque el VDP mientras tanto
+L 0x4672 llena_vram
+C 0x4672 que la interrupcion no toque el VDP mientras tanto
+L 0x467A ram_a_vram
+C 0x467A que la interrupcion no toque el VDP mientras tanto
+L 0x4682 divide HL entre DE: el cociente en HL y el resto en DE. Con DE = 0, cero y acarreo
+C 0x4682 entre cero?
+C 0x4688 avisa
+L 0x468A divide_ya
+C 0x468A primero el byte alto
+C 0x468F ocho bits
+C 0x4693 luego el bajo
+C 0x4694 ocho bits
+L 0x469B divide_byte Ocho veces lo mismo, sin bucle
+C 0x469B un bit mas del dividendo
+C 0x469F cabe?
+C 0x46A1 si
+C 0x46A3 no: deshace la resta
+L 0x46A5 divide_bit_6
+C 0x46A8 lo mismo con el bit 6
+L 0x46AF divide_bit_5
+C 0x46B2 con el 5
+L 0x46B9 divide_bit_4
+C 0x46BC con el 4
+L 0x46C3 divide_bit_3
+C 0x46C6 con el 3
+L 0x46CD divide_bit_2
+C 0x46D0 con el 2
+L 0x46D7 divide_bit_1
+C 0x46DA con el 1
+L 0x46E1 divide_bit_0
+C 0x46E4 y con el 0
+L 0x46EB divide_fin
+B 0x46EC ===== CARGA DE UN NIVEL =====
+L 0x46EC carga_nivel
+C 0x46EC ninguna ficha en marcha
+C 0x46F0 en este nivel aun no se ha usado el escudo
+C 0x46F3 la columna de la primera ficha
+C 0x46F6 F4: se queda como la columna de la primera ficha; luego se borra
+C 0x46F8 las tres letras del suelo y la pared
+C 0x46FB el nivel, de 0 a 9
+C 0x46FE diez bytes por nivel
+C 0x4703 la cabecera del nivel
+C 0x470F el tiempo hasta que salen los perseguidores
+C 0x4710 menos lo que quita cada vuelta completa
+C 0x4717 vueltas que faltan para los perseguidores
+C 0x4720 los dibujos de sus enemigos
+C 0x4723 los de Thexder
+C 0x4726 donde esta el plano
+C 0x472B donde estan las columnas del nivel
+C 0x472F y la lista de enemigos
+C 0x4733 donde esta la lista de enemigos
+C 0x4737 y los trozos de columna
+C 0x473A que la interrupcion no toque la VRAM
+C 0x4740 monta el plano
+C 0x4746 la figura del avion hacia abajo se habia perdido
+C 0x474F que clase es cada ficha al empezar
+C 0x4758 las fichas de enemigos se usan de paso
+C 0x475C la lista de enemigos
+L 0x4760 marca_enemigos Los enemigos que aun no se ven tambien ocupan sitio en el plano
+C 0x4760 su fila y sus marcas en la lista
+C 0x4763 FF: se acabo la lista
+C 0x4766 su fila
+C 0x4768 su fila
+C 0x476B su columna
+C 0x476E su columna
+C 0x4771 su tipo en la lista
+C 0x4774 el bit 8 de la columna
+C 0x4776 su columna, el bit 8
+C 0x4779 al plano
+C 0x477C cuatro bytes por enemigo
+L 0x4783 estrena_fichas
+C 0x4783 42 de enemigos
+C 0x4785 la primera ficha de enemigo
+C 0x4789 la clase 1, robot, para Thexder
+L 0x4790 estrena_enemigo
+C 0x4790 su clase
+C 0x4798 las 14 ultimas: explosiones y laser
+L 0x479A estrena_resto
+C 0x479B su clase
+B 0x4889 ===== MUEVE TODAS LAS FICHAS =====
+L 0x4889 mueve_fichas Cada ficha, a la rutina de su clase
+C 0x4889 56 fichas de 32 bytes
+C 0x488B la ficha de Thexder: su clase
+L 0x488F mueve_ficha
+C 0x4892 la clase
+C 0x4896 libre
+C 0x489D dos bytes por clase
+C 0x48A6 una rutina por encima de E400 no puede ser del cartucho
+C 0x48AB donde se vuelve
+C 0x48AF escribe un cero en la rutina a la que va a saltar. En un cartucho no pasa nada; en una copia cargada en RAM, la estropea
+C 0x48B1 a la rutina de la clase
+L 0x48B2 mueve_ficha_despues
+C 0x48B2 siguiente dibujo
+C 0x48B5 donde cae en la zona de juego
+C 0x48BB donde cae, la parte alta
+C 0x48BE sus marcas
+C 0x48C1 un enemigo de letras en marcha?
+C 0x48C7 con el escudo, tocarlo lo destruye
+C 0x48CD dentro de la pantalla
+C 0x48D3 la fila de Thexder
+C 0x48D7 su fila
+C 0x48DA una de margen
+C 0x48DC queda por encima
+C 0x48DF su tamano
+C 0x48E2 en forma de robot es mas alto
+C 0x48E7 el robot, cinco filas
+L 0x48EB toca_avion
+C 0x48EC el avion, cuatro
+L 0x48EE toca_filas
+C 0x48EE queda por debajo
+C 0x48F0 la columna de Thexder
+C 0x48F4 su columna
+C 0x48F7 su columna, el bit 8
+C 0x48FC a la derecha de Thexder?
+C 0x4900 demasiado lejos
+C 0x4905 cuatro columnas
+C 0x490B sonido 4: estallido
+C 0x4912 los golpes que aguanta
+C 0x4915 aguanta mas golpes?
+C 0x4918 uno menos
+L 0x491D mata_con_escudo
+C 0x491D libre
+C 0x491E su clase
+C 0x4921 sus marcas
+C 0x4924 sus puntos. La energia y el tope que daria con el laser, no
+C 0x4929 al marcador
+L 0x492E vuelve_a_marcar
+C 0x492E se ha movido?
+C 0x4932 su sitio nuevo, en el plano
+L 0x4935 mira_la_siguiente
+C 0x4935 la ficha que sigue es la primera explosion: se acabaron las de letras
+C 0x493C si esta vuelta ya se han pintado los enemigos
+C 0x493F esta vuelta ya se han pintado
+C 0x4945 la zona de juego, limpia
+C 0x4948 y todos encima
+L 0x494B mueve_ficha_acaba
+C 0x494D si hay que cambiar de dibujo
+C 0x4950 deja solo la marca de parada
+C 0x4952 si hay que cambiar de dibujo
+C 0x4955 es Thexder?
+C 0x495B lo que ha hecho en esta vuelta
+C 0x495E lo que ha hecho en esta vuelta, para la siguiente
+C 0x4961 fuera subir, bajar, izquierda y derecha
+C 0x4963 lo que ha hecho en esta vuelta
+L 0x4966 mueve_ficha_otra
+L 0x4970 clase_libre
+B 0x4985 ===== LA LISTA DE ENEMIGOS =====
+L 0x4985 despierta_enemigos Los de la lista que entran en las 32 columnas de la pantalla pasan a una ficha
+C 0x4985 la lista del nivel
+L 0x4989 despierta_uno
+C 0x4989 su fila y sus marcas en la lista
+C 0x498D FF: el final
+C 0x498F FE: ya tiene ficha
+C 0x4993 FD: destruido
+C 0x4996 la izquierda de la pantalla
+C 0x499A su columna en la lista
+C 0x499D su tipo en la lista
+C 0x49A5 aun mas a la izquierda
+C 0x49A8 31 columnas
+C 0x49AB mas a la derecha
+C 0x49B4 busca una ficha libre
+L 0x49BA busca_ficha
+C 0x49BC no queda ninguna
+C 0x49C1 o la de un perseguidor, que pierde el sitio
+L 0x49C8 estrena_ficha
+C 0x49C8 IY, la ficha; HL, su linea en la lista
+C 0x49CE sin marcas
+C 0x49D2 su fila y sus marcas en la lista
+C 0x49D6 los seis bits bajos: la fila
+C 0x49D8 su fila
+C 0x49DB bit 7: ya no va disfrazado
+C 0x49DF la mascara que quita el disfraz
+L 0x49E5 ficha_disfrazada
+C 0x49E5 la que lo deja
+L 0x49E9 ficha_datos
+C 0x49E9 columna
+C 0x49EC su columna
+C 0x49EF su tipo en la lista
+C 0x49F5 su columna, el bit 8
+C 0x49F8 sus golpes en la lista
+C 0x49FC la mitad baja: los golpes que aguanta
+C 0x49FE los golpes que aguanta
+C 0x4A01 la alta: como se mueve
+C 0x4A09 como se mueve
+C 0x4A0C para devolverla a la lista
+C 0x4A0F su linea en la lista, la parte alta
+C 0x4A12 el tipo
+C 0x4A14 su tipo
+C 0x4A17 FE: en marcha
+C 0x4A1B dentro de la pantalla
+C 0x4A1F su dibujo
+C 0x4A23 clase 5: enemigo
+C 0x4A29 dos bytes por tipo
+C 0x4A2C lo que da cada tipo al destruirlo
+C 0x4A31 energia y tope
+C 0x4A35 puntos, y disfraz en el bit 4
+C 0x4A36 sus puntos, y si va disfrazado
+C 0x4A3C bit 6: de los de 99 golpes
+C 0x4A40 que se recuerde al devolverlo
+C 0x4A44 su tipo
+C 0x4A47 estos cuatro tipos tienen su manera de moverse
+C 0x4A4F lo que le queda por mirar a CPIR elige la entrada
+C 0x4A54 como se mueve
+C 0x4A57 aqui el byte entero son los golpes: 99
+C 0x4A5A los golpes que aguanta
+L 0x4A5F ficha_pared
+C 0x4A5F su tipo
+C 0x4A62 el trozo de pared se rompe al primer golpe
+C 0x4A66 los golpes que aguanta
+L 0x4A6A despierta_otro
+L 0x4A7A perseguidores Si se tarda demasiado, salen de los lados de Thexder y no se acaban
+C 0x4A7A el tiempo que queda
+C 0x4A7F se acabo
+C 0x4A81 una vuelta menos
+C 0x4A82 vueltas que faltan para los perseguidores
+L 0x4A86 perseguidores_salen
+C 0x4A86 la cuenta de vueltas del juego
+C 0x4A89 uno cada 16 vueltas
+C 0x4A8C la fila de Thexder
+C 0x4A8F en las filas de abajo...
+C 0x4A93 la columna de Thexder
+C 0x4A96 ...a partir de la columna 368 ya no salen: es el final del nivel
+L 0x4A9D perseguidor_ficha
+C 0x4A9D de la ultima ficha hacia atras
+L 0x4AA0 perseguidor_busca
+C 0x4AA4 ha llegado a Thexder: no hay sitio
+C 0x4AAA un enemigo corriente: tampoco
+C 0x4AAD otro perseguidor: mira la de antes
+L 0x4AB3 perseguidor_lado
+C 0x4AB3 al azar: izquierda o derecha
+C 0x4AB9 14 columnas a la izquierda
+C 0x4ABC y va a la derecha
+L 0x4AC0 perseguidor_derecha
+C 0x4AC0 15 a la derecha
+C 0x4AC3 y va a la izquierda
+L 0x4AC6 perseguidor_nace
+C 0x4AC9 a la altura de Thexder
+C 0x4ACC su fila
+C 0x4ACF la columna de Thexder
+C 0x4AD3 y se apunta
+C 0x4AD6 hay sitio en el plano?
+C 0x4AD9 una fila del plano
+C 0x4ADD una fila del plano
+C 0x4AE4 no: sera otra vez
+C 0x4AE5 vuela en ocho direcciones
+C 0x4AE9 clase 9
+C 0x4AED tipo 0, y no sale de ninguna lista
+C 0x4AEE su tipo
+C 0x4AF1 su linea en la lista, la parte alta
+C 0x4AF4 la energia y el tope que da
+C 0x4AF7 13 golpes
+C 0x4AFB 700 puntos
+C 0x4B00 su rumbo
+B 0x4B04 ===== THEXDER =====
+L 0x4B04 thexder Clases 1 (robot) y 7 (avion)
+C 0x4B04 en marcha?
+C 0x4B08 si
+C 0x4B0A no: su ficha por primera vez
+C 0x4B0D X e Y de sprite, que aqui no se usan
+C 0x4B10 seis pasos, un dibujo por vuelta, 3 letras de ancho y 4 de alto
+C 0x4B13 volvera a ser robot, y es tambien el numero de la musica
+C 0x4B15 la clase que tendra despues
+C 0x4B18 que suene
+C 0x4B1B en marcha, de letras y es Thexder
+C 0x4B1D sus marcas
+C 0x4B20 columna 19
+C 0x4B23 la columna de Thexder
+C 0x4B26 fila 11
+C 0x4B2A 96 bytes de dibujo
+C 0x4B2C bytes de la figura: 72 o 96
+C 0x4B31 por donde iba el giro
+C 0x4B34 en los tres tercios
+C 0x4B36 que tercios hay que refrescar; bit 7, esta explotando
+C 0x4B3A figura 8: robot mirando a la derecha
+C 0x4B3D donde cae en la pantalla
+L 0x4B47 thexder_manda
+C 0x4B47 viene de girar sin sitio?
+C 0x4B4D se lee, pero no se le hace caso
+C 0x4B50 4: ninguna direccion
+C 0x4B52 la direccion del mando, de 0 a 8
+L 0x4B57 thexder_lee_mando
+C 0x4B57 el mando y las teclas
+C 0x4B5A la direccion del mando, de 0 a 8
+L 0x4B5D thexder_gira
+C 0x4B5D lo que ha hecho Thexder en esta vuelta
+C 0x4B60 esta dandose la vuelta?
+C 0x4B63 siguiente figura del giro
+C 0x4B67 el avion quiere ir casi al reves?
+C 0x4B6D mira al otro lado...
+C 0x4B72 las marcas de Thexder
+C 0x4B75 que tiene alrededor
+C 0x4B78 ...y se vuelve robot
+L 0x4B7D thexder_se_mueve
+C 0x4B7D lo que toque segun la direccion
+C 0x4B80 las marcas de Thexder
+C 0x4B83 se ha movido?
+C 0x4B87 9: ni recto ni de lado
+C 0x4B8E como si no se pulsara nada
+C 0x4B90 la direccion del mando, de 0 a 8
+L 0x4B96 thexder_dispara
+C 0x4B96 figura, laser y escudo
+C 0x4B99 robot?
+C 0x4B9F el avion que no ha podido moverse
+C 0x4BA4 se vuelve robot o da media vuelta
+L 0x4BA7 thexder_a_la_pantalla
+C 0x4BA7 que cambie de dibujo en cada vuelta
+C 0x4BAB los tercios que pisa
+C 0x4BAE su sitio en la pantalla
+C 0x4BB3 los enemigos que asoman
+C 0x4BB6 y los que persiguen
+L 0x4BBC manda_otra_cosa Nadie llega aqui: falta quien cargue A
+C 0x4BBC la direccion del mando, de 0 a 8
+L 0x4BBF manda
+C 0x4BBF aun no se ha movido
+C 0x4BC3 que hay alrededor
+C 0x4BC6 fuera de la pantalla
+C 0x4BC7 de 0 a 8
+L 0x4BCA manda_2
+L 0x4BCD salta_por_tabla Salta a la entrada A de la tabla HL. La usan Thexder y los enemigos
+C 0x4BCD mas de 8: no hay movimiento
+C 0x4BD9 a la rutina de esa direccion
+L 0x4BEC abajo_izquierda
+C 0x4BEC su clase
+C 0x4BF0 el robot se transforma en avion
+C 0x4BF3 lo que tiene libre
+C 0x4BF7 izquierda, abajo y la esquina
+C 0x4BFD si las tres lo estan, en diagonal
+C 0x4C00 una fila abajo
+L 0x4C05 abajo_izquierda_roza
+C 0x4C05 si no, uno de los dos: el que no tocara la vez anterior
+C 0x4C06 lo que hizo en la vuelta anterior
+C 0x4C09 bajo?
+L 0x4C0D abajo_izquierda_lado
+C 0x4C0D libre a la izquierda?
+C 0x4C11 a la izquierda
+L 0x4C16 abajo_izquierda_nada
+C 0x4C17 ya se han probado los dos
+L 0x4C19 abajo_izquierda_baja
+C 0x4C19 libre por debajo?
+C 0x4C1D una fila abajo
+L 0x4C22 abajo_izquierda_otra
+L 0x4C27 pisa_izquierda El robot que anda a la izquierda: cae si no hay suelo
+C 0x4C27 que lados hay libres
+C 0x4C2A pared a la izquierda
+C 0x4C2E la esquina de abajo, libre
+C 0x4C32 un pie en el suelo y otro no: aguanta
+C 0x4C35 no salta nunca: el RET NZ de antes ya se ha ido
+L 0x4C37 pisa_izquierda_cae
+C 0x4C37 una fila abajo
+L 0x4C3A corrige_izquierda El avion que ha rozado una pared sigue solo por donde ha podido
+C 0x4C3A su clase
+C 0x4C3D solo el avion
+C 0x4C40 lo que ha hecho
+C 0x4C43 fue a la izquierda?
+C 0x4C49 y abajo: en diagonal, como se pidio
+L 0x4C4A corrige_a_izquierda
+C 0x4C4A 1: izquierda
+L 0x4C4C corrige_ya
+C 0x4C4C la direccion del mando, de 0 a 8
+L 0x4C50 corrige_a_abajo
+C 0x4C54 3: abajo
+L 0x4C58 izquierda
+C 0x4C58 la ficha de Thexder: su clase
+C 0x4C5C el avion
+C 0x4C5E el robot, si no hay suelo...
+C 0x4C63 ...cae
+C 0x4C66 sus marcas
+C 0x4C6C lo que tiene alrededor una fila mas abajo
+L 0x4C6F izquierda_ya
+C 0x4C6F una columna
+C 0x4C72 ha podido?
+C 0x4C78 hay un escalon: por arriba?
+C 0x4C80 lo que habria alrededor una fila mas arriba
+C 0x4C83 que lados hay libres
+C 0x4C86 libre a la izquierda?
+C 0x4C8A a la izquierda
+C 0x4C8D y arriba
+C 0x4C90 su clase
+C 0x4C93 el avion sube en diagonal
+C 0x4C96 2: arriba a la izquierda
+C 0x4C98 la direccion del mando, de 0 a 8
+L 0x4C9C izquierda_no_sube
+C 0x4C9D lo de antes
+L 0x4CA0 izquierda_fin
+C 0x4CA1 su clase
+C 0x4CA7 no esta saltando
+C 0x4CAA cae si no pisa
+L 0x4CAD izquierda_avion
+C 0x4CAD sus marcas
+C 0x4CB1 ya se ha movido
+C 0x4CB3 hay sitio debajo?
+C 0x4CB7 lo que habria una fila mas abajo
+C 0x4CBA que lados hay libres
+C 0x4CBD libre a la izquierda?
+C 0x4CC2 a la izquierda
+C 0x4CC6 que lados hay libres
+C 0x4CC9 y abajo
+C 0x4CCC su clase
+C 0x4CD2 0: abajo a la izquierda
+C 0x4CD4 la direccion del mando, de 0 a 8
+L 0x4CD8 izquierda_atascado
+C 0x4CD9 que lados hay libres
+L 0x4CDD arriba_izquierda
+C 0x4CDD que lados hay libres
+C 0x4CE1 izquierda, arriba y la esquina
+C 0x4CE7 las tres libres: en diagonal
+C 0x4CEA una fila arriba
+L 0x4CEF arriba_izquierda_roza
+C 0x4CF0 lo que hizo Thexder en la vuelta anterior
+C 0x4CF3 subio la vez anterior?
+L 0x4CF7 arriba_izquierda_lado
+C 0x4CF7 libre a la izquierda?
+C 0x4CFB a la izquierda
+C 0x4CFE la ficha de Thexder: su clase
+C 0x4D02 el avion
+C 0x4D04 sus marcas
+C 0x4D0A el robot: desde una columna mas alla
+C 0x4D10 sigue el salto
+L 0x4D15 arriba_izquierda_nada
+C 0x4D16 ya se han probado los dos
+L 0x4D19 arriba_izquierda_sube
+C 0x4D1A el robot salta y el avion sube
+C 0x4D1E ha podido?
+L 0x4D26 arriba_izquierda_otra
+L 0x4D2C arriba_izquierda_fin
+C 0x4D2C la ficha de Thexder: su clase
+C 0x4D31 solo el avion
+C 0x4D32 lo que ha hecho Thexder en esta vuelta
+C 0x4D35 fue a la izquierda?
+C 0x4D39 y arriba
+L 0x4D3C sigue_a_izquierda
+C 0x4D3C 1: izquierda
+L 0x4D3E sigue_ya
+C 0x4D3E la direccion del mando, de 0 a 8
+L 0x4D42 sigue_a_arriba
+C 0x4D46 5: arriba
+L 0x4D4A abajo
+C 0x4D4A su clase
+C 0x4D4E el robot se transforma en avion
+C 0x4D51 el avion baja
+C 0x4D54 ha podido
+C 0x4D59 donde cae en la zona de juego
+C 0x4D5C donde cae, la parte alta
+C 0x4D5F que lados hay libres
+C 0x4D62 no: un hueco a la izquierda?
+C 0x4D68 lo que habria una columna a la izquierda
+C 0x4D69 que hay alrededor
+C 0x4D6C cabe por ahi?
+C 0x4D70 sus marcas
+C 0x4D77 que lados hay libres
+C 0x4D7A a la izquierda
+C 0x4D7D 0: abajo a la izquierda
+C 0x4D7F la direccion del mando, de 0 a 8
+L 0x4D83 abajo_por_la_derecha
+C 0x4D84 que lados hay libres
+L 0x4D87 abajo_mira_derecha
+C 0x4D87 un hueco a la derecha?
+C 0x4D8C lo que habria una columna a la derecha
+C 0x4D8D que hay alrededor
+C 0x4D90 una fila abajo
+C 0x4D93 sus marcas
+C 0x4D9A que lados hay libres
+C 0x4D9D a la derecha
+C 0x4DA0 6: abajo a la derecha
+C 0x4DA2 la direccion del mando, de 0 a 8
+L 0x4DA6 abajo_no_cabe
+C 0x4DA7 que lados hay libres
+L 0x4DAA abajo_topa
+C 0x4DAA 9: ha topado
+C 0x4DAC la direccion del mando, de 0 a 8
+L 0x4DB0 sin_direccion
+C 0x4DB0 su clase
+C 0x4DB4 el robot
+C 0x4DB8 ni robot ni avion
+C 0x4DB9 el avion no se para nunca: sigue hacia donde iba
+C 0x4DBC la tabla de rumbos, desde el final
+C 0x4DC2 de rumbo a direccion del mando
+C 0x4DC5 como si se pulsara
+L 0x4DC8 robot_quieto
+C 0x4DC9 no esta saltando
+C 0x4DCC cae si no hay suelo
+C 0x4DCF dandose la vuelta
+C 0x4DD4 la figura de Thexder
+C 0x4DD7 14 y 15: las figuras de aterrizar
+C 0x4DDA por que figura va
+L 0x4DE3 arriba
+C 0x4DE3 una fila mas arriba
+C 0x4DE6 ha podido
+C 0x4DEB su clase
+C 0x4DEF el robot no se escurre por los lados
+C 0x4DF0 donde cae en la zona de juego
+C 0x4DF3 donde cae, la parte alta
+C 0x4DF6 que lados hay libres
+C 0x4DF9 un hueco a la izquierda?
+C 0x4E00 lo que habria una columna a la izquierda
+C 0x4E03 cabe por ahi?
+C 0x4E07 sus marcas
+C 0x4E0E que lados hay libres
+C 0x4E11 a la izquierda
+C 0x4E14 2: arriba a la izquierda
+C 0x4E16 la direccion del mando, de 0 a 8
+L 0x4E1A arriba_por_la_derecha
+C 0x4E1B que lados hay libres
+L 0x4E1E arriba_mira_derecha
+C 0x4E1E un hueco a la derecha?
+C 0x4E24 lo que habria una columna a la derecha
+C 0x4E27 una fila arriba
+C 0x4E2A sus marcas
+C 0x4E31 que lados hay libres
+C 0x4E34 a la derecha
+C 0x4E37 8: arriba a la derecha
+C 0x4E39 la direccion del mando, de 0 a 8
+L 0x4E3D arriba_no_cabe
+L 0x4E3E arriba_topa
+C 0x4E3E que lados hay libres
+C 0x4E41 la ficha de Thexder: su clase
+C 0x4E46 9: ha topado
+C 0x4E48 la direccion del mando, de 0 a 8
+L 0x4E4C abajo_derecha
+C 0x4E4C su clase
+C 0x4E50 el robot se transforma en avion
+C 0x4E53 que lados hay libres
+C 0x4E56 derecha, abajo y la esquina
+C 0x4E5C las tres libres: en diagonal
+C 0x4E5F una fila abajo
+L 0x4E64 abajo_derecha_roza
+C 0x4E65 lo que hizo Thexder en la vuelta anterior
+C 0x4E68 bajo la vez anterior?
+L 0x4E6C abajo_derecha_lado
+C 0x4E6C C no se ha cargado, a diferencia de la rutina gemela 0x4BEC: aqui vale lo que dejo la lectura de alrededor, que es lo mismo
+C 0x4E70 a la derecha
+L 0x4E75 abajo_derecha_nada
+C 0x4E76 ya se han probado los dos
+L 0x4E78 abajo_derecha_baja
+C 0x4E7C una fila abajo
+L 0x4E81 abajo_derecha_otra
+L 0x4E86 pisa_derecha Lo mismo que pisa_izquierda, al otro lado
+C 0x4E86 que lados hay libres
+C 0x4E89 pared a la derecha
+C 0x4E8D la esquina de abajo, libre
+C 0x4E91 un pie en el suelo
+L 0x4E95 pisa_derecha_cae
+C 0x4E95 una fila abajo
+L 0x4E98 corrige_derecha
+C 0x4E98 su clase
+C 0x4E9D solo el avion
+C 0x4E9E lo que ha hecho Thexder en esta vuelta
+C 0x4EA1 fue a la derecha?
+C 0x4EA5 y abajo: en diagonal, como se pidio
+L 0x4EA8 corrige_a_derecha
+C 0x4EA8 7: derecha
+L 0x4EAA corrige_derecha_ya
+C 0x4EAA la direccion del mando, de 0 a 8
+L 0x4EAE corrige_a_abajo_2
+C 0x4EB2 3: abajo
+L 0x4EB6 derecha
+C 0x4EB6 la ficha de Thexder: su clase
+C 0x4EBA el avion
+C 0x4EBC el robot, si no hay suelo...
+C 0x4EC1 ...cae
+C 0x4EC4 sus marcas
+C 0x4ECA lo que tiene alrededor una fila mas abajo
+L 0x4ECD derecha_ya
+C 0x4ECD una columna
+C 0x4ED0 ha podido?
+C 0x4ED6 hay un escalon: por arriba?
+C 0x4EDE lo que habria alrededor una fila mas arriba
+C 0x4EE1 que lados hay libres
+C 0x4EE4 libre a la derecha?
+C 0x4EE8 a la derecha
+C 0x4EEB y arriba
+C 0x4EEE su clase
+C 0x4EF3 el avion sube en diagonal
+C 0x4EF4 8: arriba a la derecha
+C 0x4EF6 la direccion del mando, de 0 a 8
+L 0x4EFA derecha_no_sube
+C 0x4EFB que lados hay libres
+L 0x4EFE derecha_fin
+C 0x4EFF su clase
+C 0x4F05 no esta saltando
+C 0x4F08 cae si no pisa
+L 0x4F0B derecha_avion
+C 0x4F0B sus marcas
+C 0x4F0F ya se ha movido
+C 0x4F11 hay sitio debajo?
+C 0x4F15 lo que habria una fila mas abajo
+C 0x4F18 que lados hay libres
+C 0x4F1F a la derecha
+C 0x4F23 que lados hay libres
+C 0x4F26 y abajo
+C 0x4F29 su clase
+C 0x4F2F 6: abajo a la derecha
+C 0x4F31 la direccion del mando, de 0 a 8
+L 0x4F35 derecha_atascado
+C 0x4F36 que lados hay libres
+L 0x4F3A arriba_derecha
+C 0x4F3A que lados hay libres
+C 0x4F3E derecha, arriba y la esquina
+C 0x4F44 las tres libres: en diagonal
+C 0x4F47 una fila arriba
+L 0x4F4C arriba_derecha_roza
+C 0x4F4D lo que hizo Thexder en la vuelta anterior
+C 0x4F50 subio la vez anterior?
+L 0x4F54 arriba_derecha_lado
+C 0x4F58 a la derecha
+C 0x4F5B la ficha de Thexder: su clase
+C 0x4F5F el avion
+C 0x4F61 sus marcas
+C 0x4F67 el robot: desde una columna mas alla
+C 0x4F6D sigue el salto
+L 0x4F72 arriba_derecha_nada
+C 0x4F73 ya se han probado los dos
+L 0x4F76 arriba_derecha_sube
+C 0x4F77 el robot salta y el avion sube
+C 0x4F7B sus marcas
+L 0x4F83 arriba_derecha_otra
+L 0x4F89 arriba_derecha_fin
+C 0x4F89 la ficha de Thexder: su clase
+C 0x4F8E solo el avion
+C 0x4F8F lo que ha hecho Thexder en esta vuelta
+C 0x4F92 fue a la derecha?
+C 0x4F96 y arriba
+L 0x4F99 sigue_a_derecha
+C 0x4F99 7: derecha
+L 0x4F9B sigue_derecha_ya
+C 0x4F9B la direccion del mando, de 0 a 8
+L 0x4F9F sigue_a_arriba_2
+C 0x4FA3 5: arriba
+B 0x4FA7 ===== TRANSFORMARSE =====
+L 0x4FA7 transforma De robot a avion y al reves
+C 0x4FA7 que lados hay libres
+C 0x4FAA hay sitio debajo?
+C 0x4FAF lo que hay una fila mas abajo
+C 0x4FB2 y baja a ella
+C 0x4FB6 que lados hay libres
+L 0x4FB9 transforma_ya
+C 0x4FBB por donde iba el giro
+C 0x4FBE deja de darse la vuelta
+C 0x4FC2 la clase que tiene que quedarle: 1, robot
+C 0x4FC8 sera la 7, avion
+C 0x4FCA mira a la izquierda?
+C 0x4FD0 cuatro figuras de robot a avion, a la izquierda
+L 0x4FD5 a_avion_derecha
+L 0x4FD8 empieza_a_transformarse
+C 0x4FD8 sus figuras
+C 0x4FDB la clase al acabar
+C 0x4FDE mientras tanto, clase 6
+C 0x4FE4 por que figura va
+C 0x4FE7 vueltas hasta la figura siguiente
+C 0x4FEA dos vueltas por figura
+C 0x4FEB vueltas por figura
+C 0x4FEE cinco pasos
+C 0x4FF5 la figura que toca
+C 0x4FF8 la figura de Thexder
+C 0x4FFB los dibujos de Thexder van siempre desde la letra 04
+C 0x5003 no vuelve a thexder_dispara
+C 0x5004 lo de siempre: situarlo y mirar enemigos
+L 0x5007 a_robot
+C 0x5007 el robot es una fila mas alto: cabe?
+C 0x500A libre por debajo
+C 0x500E libre por arriba
+C 0x5012 sube una fila
+L 0x5015 a_robot_cabe
+C 0x5015 sera la clase 1, robot
+C 0x5017 sus marcas
+C 0x501D figuras de avion a robot, a la izquierda
+L 0x5022 a_robot_derecha
+L 0x5027 rebota No cabe el robot: media vuelta en el aire
+C 0x5027 lo que ha hecho Thexder en esta vuelta
+C 0x502C ya la esta dando
+C 0x502D el rumbo que quiere
+C 0x5030 el rumbo contrario
+C 0x5034 el rumbo que quiere
+C 0x5037 vueltas hasta la figura siguiente
+C 0x503B en la vuelta siguiente no se le hace caso al mando
+B 0x503E ===== FIGURA, LASER Y ESCUDO =====
+L 0x503E anima_y_dispara
+C 0x503E lo que ha hecho en esta vuelta
+C 0x5041 dandose la vuelta
+C 0x5045 en el suelo
+C 0x5049 en el aire no mueve las piernas
+L 0x504D anima
+C 0x504D su clase
+C 0x5051 el avion
+C 0x5053 siguiente figura del robot
+C 0x5056 ha cambiado?
+C 0x505D la figura nueva
+C 0x5060 la figura de Thexder
+C 0x5063 las letras son siempre las mismas
+L 0x5069 rumbo
+C 0x5069 no usa lo que carga: DE y BC se cambian por los otros
+C 0x5070 la direccion pedida
+C 0x5073 que rumbo es: de 0, derecha, a 7, contra el reloj
+C 0x507B 8: ninguna
+C 0x5080 ya iba hacia ahi
+C 0x5086 viene de rebotar: gira aunque sea media vuelta
+C 0x508C cuantos octavos de vuelta hay
+L 0x5091 rumbo_mide
+C 0x5091 uno o dos: gira
+C 0x5095 seis o siete: tambien, por el otro lado
+C 0x5099 de tres a cinco: se hace robot mirando al otro lado
+L 0x509F rumbo_apunta
+C 0x50A0 el rumbo que quiere
+C 0x50A7 el que lleva
+C 0x50AB por que lado queda mas cerca
+C 0x50AF contra el reloj es sumar
+L 0x50B3 rumbo_suma
+L 0x50B5 rumbo_lado
+C 0x50B5 a que lado gira
+L 0x50B8 rumbo_gira
+C 0x50B8 la figura de Thexder
+C 0x50BC el rumbo que quiere
+C 0x50C0 ya esta en su rumbo
+C 0x50C2 un octavo de vuelta cada tres vueltas del juego
+C 0x50C9 vueltas hasta girar otro octavo
+L 0x50CD rumbo_un_octavo
+C 0x50CF vueltas hasta girar otro octavo
+C 0x50D2 a que lado gira
+C 0x50D5 al lado que toque
+C 0x50D8 las figuras 0 a 7 son los ocho rumbos
+C 0x50DB hay que copiar sus dibujos
+L 0x50E5 rumbo_acaba
+L 0x50E9 mira_botones
+C 0x50E9 las marcas de la primera ficha del laser
+C 0x50EC los botones
+C 0x50F3 boton B o SHIFT
+C 0x50F5 el escudo
+C 0x50F8 boton A o espacio
+C 0x50FC dandose la vuelta no dispara
+C 0x5103 el laser, en marcha
+C 0x5105 de momento no se pinta
+C 0x5108 a donde apunta
+C 0x510C no hay disparo
+C 0x510F cuenta los disparos
+C 0x5113 cada 17...
+C 0x5118 ...uno de energia menos
+C 0x511D la energia que hay que sumar o quitar en esta vuelta
+L 0x5122 suena_laser
+C 0x5122 sonido 2: el laser
+C 0x5124 que suene
+L 0x5127 sin_disparo
+C 0x5127 el color del laser
+C 0x512A verde
+C 0x512D el laser, fuera
+C 0x5131 E0: por debajo de la pantalla
+B 0x5134 ===== LOS CUATRO MOVIMIENTOS =====
+L 0x5134 ve_a_la_izquierda
+C 0x5134 ya mira a la izquierda?
+C 0x513E empieza a darse la vuelta
+C 0x5141 mira a la izquierda
+L 0x5149 mueve_izquierda
+C 0x5149 que lados hay libres
+C 0x514C libre?
+C 0x514F que mueva las piernas
+C 0x5153 se ha movido
+C 0x5157 a la izquierda
+C 0x515B Thexder o un enemigo?
+C 0x5161 Thexder mueve la pantalla
+C 0x5164 la pantalla esta en el borde: se queda donde esta
+L 0x5165 columna_menos
+C 0x5165 la columna de la ficha
+C 0x5169 y se apunta
+C 0x516C donde cae en la zona de juego
+C 0x5170 donde cae en la zona de juego
+L 0x5174 pantalla_izquierda La pantalla avanza una columna. Cero, si no puede
+C 0x5174 columna de la izquierda de la pantalla
+C 0x5179 en la primera
+C 0x517A columna de la izquierda de la pantalla
+C 0x517E columna de la izquierda de la pantalla
+L 0x5182 ve_a_la_derecha
+C 0x5182 ya mira a la derecha?
+C 0x518C empieza a darse la vuelta
+C 0x518F mira a la derecha
+L 0x5197 mueve_derecha
+C 0x5197 que lados hay libres
+C 0x519A libre?
+C 0x519D que mueva las piernas
+C 0x51A1 se ha movido
+C 0x51A5 a la derecha
+C 0x51A9 Thexder o un enemigo?
+C 0x51B2 la pantalla esta en el final
+L 0x51B3 columna_mas
+C 0x51B3 la columna de la ficha
+C 0x51B7 y se apunta
+C 0x51BA donde cae en la zona de juego
+C 0x51BE donde cae en la zona de juego
+L 0x51C2 pantalla_derecha Acarreo, si no puede
+C 0x51C2 columna de la izquierda de la pantalla
+C 0x51C5 el nivel, de 0 a 9
+C 0x51C8 el ultimo nivel es mas corto
+C 0x51CC columnas de 256 en adelante
+C 0x51CF 446: con las 32 de la pantalla se llega casi a las 480
+L 0x51D3 pantalla_derecha_ya
+C 0x51D4 columna de la izquierda de la pantalla
+C 0x51D8 columna de la izquierda de la pantalla
+L 0x51DC pantalla_ultimo_nivel
+L 0x51E2 pantalla_ultimo_nivel_2
+C 0x51E2 en el nivel 10 solo hasta la 58
+L 0x51E8 sube Una fila arriba. El robot, saltando
+C 0x51EC su clase
+C 0x51F0 el robot
+L 0x51F3 sube_2
+C 0x51F3 que hay arriba
+C 0x51F6 techo
+L 0x51F9 sube_ya
+C 0x51F9 una fila menos
+C 0x51FB en la zona de juego son 36 letras
+C 0x51FE se ha movido
+C 0x5202 hacia arriba
+C 0x5206 Thexder?
+C 0x520C la pantalla esta en la primera fila
+C 0x5212 en las ultimas filas la pantalla no se mueve
+L 0x5219 pantalla_en_vertical
+C 0x5219 fila de arriba de la pantalla
+C 0x521D fila de arriba de la pantalla
+L 0x5220 apunta_la_fila
+C 0x5220 su direccion en la zona de juego
+C 0x5224 donde cae en la zona de juego
+C 0x5227 su fila
+C 0x522B su fila
+C 0x522E y la Y de su sprite
+C 0x5232 su Y
+L 0x5236 baja Una fila abajo, si no hay suelo
+C 0x523A en esta vuelta ya ha bajado
+L 0x523F baja_mira
+C 0x523F que lados hay libres
+C 0x5242 libre por debajo?
+C 0x5246 su fila
+C 0x5249 la ultima fila del plano
+L 0x524D baja_ya
+C 0x524D una fila mas
+C 0x5252 se ha movido
+C 0x5256 hacia abajo
+C 0x525A Thexder?
+C 0x5260 su clase
+C 0x5264 el avion
+C 0x5266 estaba en el suelo?
+C 0x526A figura de caer
+L 0x526D baja_pantalla
+C 0x5272 fila de arriba de la pantalla
+C 0x5275 23: las 21 filas de la pantalla llegan a la 44
+C 0x5279 su fila
+C 0x527C arriba del todo la pantalla no se mueve
+L 0x5282 en_el_suelo
+C 0x5282 su clase
+C 0x5286 el robot
+L 0x5288 ya_en_el_suelo
+C 0x5288 no esta en el aire
+L 0x528D aterriza
+C 0x528D 14 o 15: ya estaba aterrizando
+C 0x5297 lo que ha hecho Thexder en esta vuelta
+C 0x529A no venia del aire
+C 0x529D dandose la vuelta
+C 0x52A0 cuatro vueltas agachado
+C 0x52A8 hacia que lado
+C 0x52AC su figura
+C 0x52B1 21: agachado a la izquierda
+L 0x52B5 aterriza_derecha
+C 0x52B5 20: agachado a la derecha
+L 0x52B9 agachado
+C 0x52B9 lo que ha hecho en esta vuelta
+C 0x52BE sigue la cuenta
+C 0x52C2 vueltas hasta la figura siguiente
+C 0x52C7 y vuelve a andar
+L 0x52CC salta
+C 0x52CC que lados hay libres
+C 0x52CF techo?
+C 0x52D3 y no esta en la primera fila
+L 0x52D9 salto_acaba
+C 0x52DA lo que le queda de salto: a cero
+L 0x52DD salto_cae
+C 0x52DD las marcas de Thexder
+C 0x52E0 se ha movido de lado: cae
+C 0x52E2 una fila abajo
+C 0x52E5 segun hacia donde mire
+L 0x52ED salto_sigue
+C 0x52ED lo que le queda de salto
+C 0x52F0 lo que le queda de salto
+C 0x52F3 en el aire y sin salto: cae
+C 0x52F9 figura de saltar
+C 0x52FC quince filas
+L 0x5300 salto_uno_menos
+L 0x5301 salto_apunta
+C 0x5301 lo que le queda de salto
+C 0x5304 una fila arriba
+L 0x5307 figura_de_salto
+C 0x5307 en el aire
+C 0x530F hacia que lado
+C 0x5313 su figura
+C 0x5318 12: a la derecha
+L 0x531B salto_izquierda
+C 0x531B 18: a la izquierda
+L 0x531E date_la_vuelta El robot pasa por cuatro figuras
+C 0x531E ya esta en ello
+C 0x5324 su clase
+C 0x5328 el avion no
+C 0x5329 hacia donde va
+C 0x532F de izquierda a derecha
+L 0x5334 vuelta_a_izquierda
+C 0x5334 de derecha a izquierda
+L 0x5337 vuelta_empieza
+C 0x5337 sus figuras
+C 0x533A por que paso iba, si estaba dando la contraria
+L 0x5343 vuelta_desde
+C 0x5344 empieza por ese, al reves
+C 0x5347 por que paso va su figura
+C 0x534A dandose la vuelta
+C 0x534E vueltas por figura
+L 0x5353 vuelta_sigue_girando
+C 0x5353 por que paso va su figura
+C 0x5356 van las cuatro?
+C 0x535A por donde iba el giro
+C 0x535D siguiente figura
+L 0x5362 vuelta_acaba
+C 0x5364 por donde iba el giro
+C 0x5367 ya mira al otro lado
+C 0x536D y a andar
+C 0x5370 su dibujo
+L 0x5374 a_andar Las seis figuras de andar, segun hacia donde mire
+C 0x5374 sus marcas
+C 0x537A 14: la primera a la izquierda
+L 0x5381 a_andar_derecha
+C 0x5381 8: la primera a la derecha
+L 0x5386 a_andar_pon
+C 0x5386 sus figuras
+C 0x5389 vueltas por figura
+B 0x538E ===== QUE HAY ALREDEDOR =====
+L 0x538E alrededor_abajo Lo que habria si estuviera una fila mas abajo
+L 0x5393 alrededor_arriba Una fila mas arriba
+L 0x5396 alrededor_a Desplazado DE letras
+C 0x5396 donde cae en la zona de juego
+L 0x539A alrededor_de En la direccion HL
+C 0x539B sin acarreo: esta dentro
+L 0x539D alrededor Un bit por cada lado libre: 0 izquierda, 1 derecha, 2 arriba, 3 abajo, 4 a 7 las esquinas
+C 0x539D donde esta
+C 0x53A0 donde cae en la zona de juego
+L 0x53A3 alrededor_ya
+C 0x53A3 de momento, nada libre
+C 0x53A5 fuera de la pantalla
+C 0x53A8 su clase
+C 0x53AF el avion ocupa tres filas
+L 0x53B3 alrededor_robot
+C 0x53B3 el robot, cuatro
+L 0x53B5 alrededor_izquierda
+C 0x53B5 cuantas filas ocupa Thexder
+C 0x53B9 cuantas filas ocupa Thexder
+C 0x53BE la columna de la izquierda
+L 0x53C0 alrededor_izquierda_fila
+C 0x53C0 la fila de abajo
+C 0x53C6 junta todas: si algo no es cero, no cabe
+C 0x53CB izquierda libre
+L 0x53CD alrededor_derecha
+C 0x53CF la columna de la derecha
+C 0x53D3 cuantas filas ocupa Thexder
+L 0x53D9 alrededor_derecha_fila
+C 0x53E4 derecha libre
+L 0x53E6 alrededor_encima
+C 0x53E8 su fila
+C 0x53EB en la primera fila, nada por arriba
+C 0x53F0 la esquina de arriba a la izquierda
+C 0x53F8 esquina de arriba a la izquierda
+L 0x53FA alrededor_techo
+L 0x53FC alrededor_techo_letra
+C 0x5404 arriba libre
+L 0x5406 alrededor_esquina
+C 0x540B esquina de arriba a la derecha
+L 0x540D alrededor_debajo
+C 0x540E cuantas filas ocupa Thexder
+L 0x5412 alrededor_baja
+C 0x5412 hasta la fila de debajo de los pies
+C 0x541A la esquina
+C 0x5420 esquina de abajo a la izquierda
+L 0x5422 alrededor_suelo
+L 0x5423 alrededor_suelo_letra
+C 0x542B abajo libre
+L 0x542D alrededor_esquina_2
+C 0x5432 esquina de abajo a la derecha
+L 0x5434 alrededor_guarda
+C 0x5435 que lados hay libres
+L 0x5439 prepara_ficha Dibujo, color, pasos, cuadros por paso, tamano y tabla de figuras, desde HL
+C 0x5439 su X
+C 0x543C su Y
+C 0x543F dibujo
+C 0x5440 su dibujo
+C 0x5444 color
+C 0x5445 su color
+C 0x5449 pasos
+C 0x544A cuantas figuras tiene
+C 0x544E vueltas por paso
+C 0x544F vueltas por figura
+C 0x5453 alto y ancho
+C 0x5454 su alto y su ancho
+C 0x5458 la tabla de figuras
+C 0x5459 sus figuras
+C 0x545E sus figuras, la parte alta
+C 0x5461 en marcha
+C 0x5465 por que figura va
+C 0x5469 vueltas hasta la figura siguiente
+L 0x54D4 transformandose Clase 6: mientras dura el cambio no se mueve
+C 0x54D4 el ultimo paso?
+C 0x54DA siguiente figura
+C 0x54DD si hay que cambiar de dibujo
+C 0x54E4 su figura
+C 0x54E7 el avion inclinado al empezar o al acabar
+L 0x54EF figura_de_avion
+C 0x54F0 72 bytes
+C 0x54F2 bytes de la figura: 72 o 96
+C 0x54F5 3 x 3 letras
+L 0x54FC figura_mira_robot
+L 0x5504 figura_de_robot
+C 0x5505 96 bytes
+C 0x5507 bytes de la figura: 72 o 96
+C 0x550A 3 de ancho y 4 de alto
+L 0x550F figura_pon
+C 0x550F la figura
+C 0x5512 y el rumbo
+C 0x5515 las letras no cambian
+C 0x551C otra vez la zona de juego
+C 0x551F donde cae en la pantalla
+C 0x5525 de letras
+L 0x552A transformado Ya es lo que tenia que ser
+C 0x552A seis pasos, los de andar
+C 0x552E vueltas por figura
+C 0x5532 la clase nueva
+C 0x5535 la ficha de Thexder: su clase
+C 0x5538 avion
+C 0x553B el robot empieza a andar
+C 0x553E la figura de Thexder
+L 0x5541 transformado_fin
+L 0x5544 sale_volando
+C 0x5544 segun la direccion que se pulse
+C 0x5547 la figura de Thexder
+C 0x554B la direccion del mando, de 0 a 8
+C 0x554F abajo a la izquierda
+C 0x5553 abajo a la derecha
+L 0x5557 sale_abajo_derecha
+C 0x5559 solo si iba a la derecha
+C 0x555B rumbo 7
+L 0x555D sale_ya
+C 0x555D la figura de Thexder
+C 0x5560 el rumbo que quiere
+L 0x5565 sale_abajo_izquierda
+C 0x5565 solo si iba a la izquierda
+C 0x556A rumbo 5
+B 0x5584 ===== ANIMACION =====
+L 0x5584 siguiente_dibujo Solo si la ficha lo pide
+C 0x5584 si hay que cambiar de dibujo
+C 0x5587 los de Thexder van por otro lado
+C 0x558A pide cambiar?
+L 0x558F siguiente_dibujo_ya
+C 0x558F vueltas hasta la figura siguiente
+C 0x5592 todavia no
+C 0x5593 vueltas por figura
+C 0x5596 vueltas hasta la figura siguiente
+C 0x5599 que se note el cambio
+C 0x559D que paso es
+C 0x55A3 sus figuras
+C 0x55A6 sus figuras, la parte alta
+C 0x55A9 su dibujo, en la tabla
+C 0x55AB sus marcas
+C 0x55AE los enemigos cuentan desde el principio de sus letras
+C 0x55B2 Thexder, no
+C 0x55B6 su tipo
+C 0x55B9 en que letra empieza su tipo
+L 0x55BF dibujo_segun_lado
+C 0x55C0 como se mueve
+C 0x55C3 los que andan de las maneras 6 y 8 miran a donde van
+L 0x55CB dibujo_segun_lado_2
+C 0x55CB su rumbo
+C 0x55CE hacia la derecha
+C 0x55D3 el dibujo que sigue
+L 0x55D7 dibujo_igual
+L 0x55D8 dibujo_pon
+C 0x55D8 su dibujo
+C 0x55DB por que figura va
+C 0x55DE un paso mas
+C 0x55DF por que figura va
+C 0x55E2 era el ultimo?
+C 0x55E6 vuelta a empezar
+L 0x55EB fuera_el_que_salga Apaga el trozo de laser que se sale de la zona de juego, y no vuelve a quien llama
+C 0x55EB su Y
+C 0x55EF por debajo de la fila 152
+C 0x55F3 y sin llegar a asomar por arriba
+L 0x55F7 mira_su_x
+C 0x55F7 su X
+C 0x55FA por la derecha
+L 0x55FD apaga_y_vuelve
+C 0x5601 tira la vuelta
+B 0x5603 ===== ENERGIA, ESCUDO Y PUNTOS =====
+L 0x5603 mira_golpes Las letras que ocupa Thexder y, si es robot, las que pisa: un enemigo o un suelo que hace daño quitan uno de energia por vuelta. Tener un enemigo al lado no quita nada
+C 0x5603 la ficha de Thexder: su clase
+C 0x5607 donde cae en la zona de juego
+C 0x560A donde cae, la parte alta
+C 0x560D de la ultima letra de una fila a la primera de la siguiente
+C 0x5610 su alto y su ancho
+C 0x5613 alto y ancho del robot
+C 0x5617 su clase
+C 0x561A ya transformado
+C 0x561D cuatro filas
+L 0x5621 golpes_robot
+C 0x5621 el robot, tambien la fila que pisa
+L 0x5625 golpes_avion
+L 0x5627 golpes_fila
+L 0x5629 golpes_letra
+C 0x562A 1: el suelo que hace daño
+C 0x562E cuenta como un enemigo
+L 0x5630 golpes_enemigo
+C 0x5631 de la 10 en adelante son enemigos
+C 0x563B nada: fuera el dibujo del escudo
+C 0x563D los sprites del escudo
+L 0x5641 golpeado
+C 0x5641 lo que queda de escudo
+C 0x5645 sin escudo
+C 0x5647 con escudo, se gasta un poco mas deprisa
+L 0x564C golpe_sin_escudo
+C 0x564C la energia que hay que sumar o quitar en esta vuelta
+C 0x564F uno de energia menos
+C 0x5651 la energia que hay que sumar o quitar en esta vuelta
+C 0x5656 los sprites del escudo
+C 0x5659 la energia que quedaba
+C 0x565E las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x5663 no quedaba: fin
+L 0x5665 golpe_apunta
+C 0x5665 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+L 0x5668 golpe_suena
+C 0x5668 lo que queda de escudo
+C 0x566E sonido 4: el golpe
+L 0x5672 golpe_con_escudo
+C 0x5672 sonido 7: contra el escudo
+L 0x5674 suena_y_escudo
+C 0x5674 que suene
+C 0x5677 los sprites del escudo
+C 0x567B su tamano
+C 0x567E el robot es mas alto
+L 0x5686 suena_y_escudo_2
+C 0x5686 el avion: los sprites, cuatro puntos mas arriba
+L 0x5688 pon_sitio_del_escudo
+C 0x5688 lo que queda de escudo
+C 0x568C sin escudo no se dibuja
+C 0x568D las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x5690 ya esta muerto
+C 0x5693 su Y en puntos
+C 0x5697 los dos de arriba
+C 0x569A su rumbo
+C 0x569D 16 puntos mas abajo, los otros
+C 0x569F su dibujo
+C 0x56A2 cuantas figuras tiene
+L 0x56A6 y_en_puntos La fila de Thexder en la pantalla, por ocho
+C 0x56A6 fila de arriba de la pantalla
+C 0x56AA la fila de Thexder
+L 0x56B2 pinta_puntos
+C 0x56B2 tabla de nombres, fila 23
+C 0x56B5 las cifras mas altas
+L 0x56B8 pinta_ocho_cifras
+C 0x56BD cuatro bytes, dos cifras cada uno
+L 0x56C3 pinta_par
+C 0x56C4 la cifra alta
+C 0x56CC al VDP
+C 0x56CF la baja
+L 0x56D9 puntos_al_tope Mas de ocho cifras: se queda en 99999999
+C 0x56D9 el record
+L 0x56E5 mira_record
+C 0x56E5 los puntos, en decimal
+C 0x56E8 el record
+C 0x56ED de menos a mas importante
+L 0x56EE mira_record_cifra
+C 0x56F4 no lo supera
+C 0x56F6 si: los puntos pasan a ser el record
+C 0x56F9 el record
+L 0x5702 pinta_record
+C 0x5702 en la portada, fila 18
+C 0x5705 las dos cifras mas altas del record
+C 0x570B el cero de la derecha, que siempre esta
+L 0x5710 suma_puntos A = 0 a 16, la entrada de la tabla de puntos
+C 0x5710 cuatro bytes por entrada
+C 0x5719 los puntos, en decimal
+C 0x571E en decimal
+C 0x5723 y lo que se lleva
+C 0x5733 se ha pasado
+L 0x5784 suma_con_signo Suma C, de -128 a 127, a la palabra HL, entre 0 y 500, y la pinta
+C 0x5789 resta?
+C 0x5792 500 es el maximo
+C 0x579C se queda en 500
+L 0x57A1 resta_c
+C 0x57A8 no baja de cero
+L 0x57AB pinta_valor
+C 0x57AB lo guarda
+C 0x57B2 las centenas
+L 0x57B6 pinta_centenas
+C 0x57B6 cuantas veces cabe
+L 0x57BD pinta_centenas_ya
+C 0x57C1 HL alternativo: donde se pinta
+C 0x57C2 a la pantalla
+C 0x57C9 y las dos que quedan
+L 0x57CD pinta_barra La barra de energia: 18 letras, cien puntos
+C 0x57CD la zona de juego: 21 filas de 36 letras
+C 0x57D0 la zona de juego, desplazada una letra
+C 0x57D3 letra de barra vacia
+C 0x57DA la energia
+C 0x57DD solo llega a cien
+L 0x57E9 barra_poca
+L 0x57EB barra_mide
+C 0x57EB la zona de juego: 21 filas de 36 letras
+C 0x57EF por 1,5: ocho puntos por letra
+C 0x57F2 menos de 29: solo rojo
+C 0x57F7 el color de la punta
+C 0x57FF letras rojas enteras
+L 0x5805 barra_amarilla
+C 0x5805 cuatro letras rojas
+C 0x5811 menos de 72: rojo y amarillo
+C 0x5815 punta amarilla
+C 0x581C letras amarillas
+L 0x5824 barra_verde
+C 0x5824 cinco letras amarillas
+C 0x5830 punta verde
+C 0x5837 letras verdes
+L 0x583F entre_ocho B, letras enteras, y C, puntos sueltos. Acarreo si no hay ninguna entera
+C 0x5840 los tres bits bajos
+C 0x5843 lo demas, entre ocho
+C 0x584A cero letras enteras?
+C 0x584C acarreo: ninguna
+L 0x584E pinta_tramo B letras iguales
+L 0x584F pinta_tramo_letra
+L 0x5854 pinta_punta
+C 0x5854 la ultima letra se dibuja con los puntos que sobran
+C 0x5861 cuatro de las lineas de la letra 5B
+C 0x5864 todas iguales
+C 0x586B y su color
+C 0x586E todas iguales
+C 0x5872 en su sitio
+C 0x5874 la zona de juego: 21 filas de 36 letras
+C 0x5877 la fila 21
+C 0x587D a la VRAM
+L 0x5888 gasta_escudo
+C 0x5888 lo que queda de escudo
+C 0x588B se acaba
+L 0x588E gasta_escudo_uno
+C 0x588F lo que queda de escudo
+C 0x5894 ocho unidades por letra
+C 0x58A6 una letra llena y otra vacia
+C 0x58AC a la VRAM
+C 0x58AF los puntos de la que esta a medias
+C 0x58B3 cuatro lineas de la letra 5E
+C 0x58C1 todas iguales
+C 0x58C4 lo que queda de escudo
+C 0x58C8 se ha acabado
+L 0x58CB escudo_apagado
+C 0x58CB "FF", detras de la O: SHIELD OFF
+L 0x58CE pinta_dos_letras
+C 0x58CE fila 22, columna 18
+C 0x58D4 a la VRAM
+L 0x58DE pon_el_escudo Gasta 10 de energia
+C 0x58DF lo que queda de escudo
+C 0x58E2 todavia queda escudo
+C 0x58E6 la energia
+C 0x58E9 tiene 256 o mas
+C 0x58ED con menos de 20 no se puede
+L 0x58F2 sin_escudo
+L 0x58F4 escudo_puesto
+C 0x58F5 sonido 6
+C 0x58F7 que suene
+C 0x58FA -10
+C 0x58FC a la barra
+C 0x58FF 72 unidades
+C 0x5901 en este nivel ya se ha usado
+C 0x5904 lo que queda de escudo
+C 0x590A nueve letras de barra llena
+C 0x590F todas iguales
+C 0x5912 "N", detras de la O: SHIELD ON
+C 0x591A que suene
+L 0x5920 escudo_con_el_tiempo
+C 0x5920 la cuenta de vueltas del juego
+C 0x5923 una unidad cada ocho vueltas
+C 0x5929 lo que queda de escudo
+L 0x592F avisa_del_escudo
+C 0x592F lo que queda de escudo
+C 0x5932 menos de 10
+C 0x5936 menos de 20
+C 0x593A menos de 30
+L 0x593F avisa_deprisa
+C 0x593F la cuenta de vueltas del juego
+C 0x5944 cada cuatro vueltas
+L 0x5949 avisa_medio
+C 0x5949 la cuenta de vueltas del juego
+C 0x594E cada ocho
+L 0x5953 avisa_despacio
+C 0x5953 la cuenta de vueltas del juego
+C 0x5958 cada dieciseis
+L 0x595B avisa_suena
+C 0x595B sonido 6, el mismo de ponerlo
+C 0x595D que suene
+L 0x5968 cambia_energia Suma A, con signo, a la energia
+C 0x5969 nada que hacer
+C 0x596C si suma, no puede pasar del tope
+C 0x596F detras de la barra
+C 0x5973 la energia
+C 0x597A la barra
+C 0x597D la energia
+C 0x5980 se ha quedado a cero?
+C 0x5982 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x5987 fin de la partida
+L 0x5989 energia_apunta
+C 0x5989 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x598C ya esta aplicado
+L 0x598E mira_tope
+C 0x598F la energia
+C 0x5996 el tope, ENMAX
+C 0x599F se queda en el
+C 0x59A3 la energia
+L 0x59AA cabe_entera
+L 0x59AC sube_tope Suma A al tope de energia
+C 0x59AC debajo de la energia
+C 0x59B0 el tope de energia, ENMAX
+L 0x59B7 pinta_nivel
+C 0x59BA el numero de nivel que se ensena, menos uno
+B 0x59C1 ===== LOS ENEMIGOS =====
+L 0x59C1 enemigo Clases 5 y 9
+C 0x59C1 en marcha?
+C 0x59C8 2 x 2 letras
+C 0x59CC en marcha y de letras
+C 0x59D0 los perseguidores ya traen su rumbo
+C 0x59D7 4: quieto
+L 0x59DB enemigo_prepara
+C 0x59DC su cuenta
+C 0x59DF por que figura va
+C 0x59E3 vueltas hasta la figura siguiente
+C 0x59E6 su tipo
+C 0x59E9 dos bytes por tipo
+C 0x59ED sus figuras
+C 0x59F5 vueltas por figura y cuantas
+C 0x59F8 cuantas
+C 0x59FA cuantas figuras tiene
+C 0x59FD cada cuantas vueltas
+C 0x5A05 vueltas por figura
+C 0x5A08 sus figuras
+C 0x5A0B sus figuras, la parte alta
+C 0x5A0E donde cae
+C 0x5A11 que se anime
+L 0x5B0A enemigo_anda
+C 0x5B0E que tiene alrededor
+C 0x5B11 sus puntos, y si va disfrazado
+C 0x5B14 disfrazado de pared no se mueve
+C 0x5B18 4: quieto
+L 0x5B1C enemigo_elige
+C 0x5B1C su manera de moverse da la direccion
+C 0x5B1F como se mueve
+L 0x5B25 enemigo_mueve
+C 0x5B25 y la direccion, a los movimientos
+C 0x5B2B se ha movido?
+C 0x5B31 donde estaba
+C 0x5B34 que letra dentro del byte
+C 0x5B38 borra
+C 0x5B3A lo quita del plano
+L 0x5B3D enemigo_sale
+C 0x5B3D se ha salido de la pantalla?
+C 0x5B41 su linea en la lista
+C 0x5B44 su linea en la lista, la parte alta
+C 0x5B48 los perseguidores no tienen
+C 0x5B4C se queda marcado en el plano donde estaba
+C 0x5B50 su fila
+C 0x5B53 sus puntos, y si va disfrazado
+C 0x5B56 el disfraz ya no
+C 0x5B5A bit 7: no volver a disfrazarlo
+L 0x5B5C devuelve_duro
+C 0x5B60 bit 6: de los de 99 golpes
+L 0x5B62 devuelve
+C 0x5B62 fila
+C 0x5B64 su columna
+C 0x5B67 columna
+C 0x5B69 su columna, el bit 8
+C 0x5B6C su tipo
+C 0x5B6F el tipo, y el bit 8 de la columna
+C 0x5B75 como se mueve
+C 0x5B77 los golpes que aguanta
+C 0x5B7A con los golpes que le queden
+C 0x5B80 en estos, el byte entero
+L 0x5B81 libera_ficha
+C 0x5B81 la ficha, libre
+C 0x5B82 su clase
+C 0x5B85 sus marcas
+L 0x5B89 perseguidor_perdido
+C 0x5B89 fuera del plano, y no vuelve
+L 0x5BA0 anda_quieto Manera 0: no se mueve
+L 0x5BA3 anda_de_lado_y_mira Manera 1: cada siete vueltas elige una diagonal hacia Thexder
+C 0x5BA3 su cuenta
+C 0x5BAD solo si se ve
+C 0x5BB3 su cuenta
+C 0x5BB7 Thexder esta por encima?
+C 0x5BBA su fila
+C 0x5BC2 6: abajo a la derecha
+C 0x5BC6 0: abajo a la izquierda
+L 0x5BCA sube_hacia_el
+C 0x5BCD 8: arriba a la derecha
+C 0x5BD1 2: arriba a la izquierda
+L 0x5BD3 anda_apunta
+C 0x5BD3 su rumbo
+L 0x5BD7 anda_como_iba
+C 0x5BD7 su rumbo
+L 0x5BDB esta_a_su_izquierda Acarreo si esta a la izquierda de Thexder
+C 0x5BDB la columna de la ficha
+C 0x5BDE la columna de Thexder
+L 0x5BE7 anda_cayendo Manera 2: cae
+C 0x5BE7 3: abajo
+L 0x5BEA anda_hacia_el_centro Maneras 3 y 8: de lado, a la mitad de velocidad
+C 0x5BEA la cuenta de vueltas del juego
+C 0x5BED una vuelta si y otra no
+C 0x5BF2 su tipo
+C 0x5BF5 el tipo 1F tiene que estar en la pantalla
+C 0x5BF9 sus marcas
+C 0x5BFF su X
+C 0x5C02 a la izquierda de Thexder, que siempre esta en el centro
+C 0x5C06 encima de el: se queda
+L 0x5C0B anda_a_la_derecha
+L 0x5C0F anda_a_la_izquierda
+L 0x5C11 anda_de_lado
+C 0x5C11 su rumbo
+L 0x5C15 anda_centro_justo
+C 0x5C15 su X
+L 0x5C21 anda_volando Manera 4: ocho direcciones, buscando a Thexder y rodeando paredes
+C 0x5C24 su rumbo
+C 0x5C28 el tipo 0 tiene un dibujo para cada direccion
+C 0x5C2E lo pone aqui y no la animacion
+C 0x5C3C su dibujo
+L 0x5C42 anda_volando_otros
+L 0x5C43 anda_volando_direccion
+C 0x5C43 del rumbo a la direccion del mando
+L 0x5C5E elige_rumbo
+C 0x5C5E que lados hay libres
+C 0x5C62 algo tiene alrededor
+L 0x5C64 rumbo_gira_uno
+C 0x5C64 encerrado: gira un octavo
+L 0x5C6B rumbo_a_thexder
+C 0x5C6B donde esta Thexder
+C 0x5C70 en el mismo sitio
+C 0x5C72 su rumbo
+C 0x5C78 no es el que llevaba
+C 0x5C7A esta libre por ahi?
+C 0x5C7E si: sigue
+L 0x5C7F rumbo_busca
+C 0x5C80 los ocho, uno detras de otro
+L 0x5C82 rumbo_prueba
+C 0x5C86 cabe por ahi?
+C 0x5C8A libre
+C 0x5C8F ninguno
+L 0x5C92 rumbo_libre Cero si esta libre el lado al que lleva el rumbo E
+C 0x5C96 que lados hay libres
+C 0x5C99 un 1 es libre: al reves
+L 0x5CA4 rumbo_hacia El rumbo que lleva a Thexder; 8, si esta encima
+C 0x5CA6 la X de Thexder
+C 0x5CAA columnas de diferencia
+C 0x5CB1 Thexder, a la izquierda
+L 0x5CB3 hacia_filas
+C 0x5CB4 el doble
+C 0x5CB6 la fila de Thexder
+C 0x5CBA filas de diferencia
+C 0x5CC1 Thexder, por encima
+L 0x5CC3 hacia_junta
+C 0x5CC6 ninguna de las dos
+C 0x5CCD mucho mas de lado que de alto?
+C 0x5CD0 mucho mas de alto?
+C 0x5CD6 parecidas: en diagonal
+L 0x5CD8 hacia_tabla
+C 0x5CD9 tres entradas por cada lado
+L 0x5CF1 anda_y_cae Maneras 5 y 6: anda hacia Thexder y cae si no hay suelo
+C 0x5CF1 la cuenta de vueltas del juego
+C 0x5CF4 una vuelta si y otra no
+C 0x5CF9 que lados hay libres
+C 0x5CFC sin suelo?
+C 0x5D01 su X
+C 0x5D04 Thexder, a la derecha
+C 0x5D09 a la izquierda
+L 0x5D0F anda_al_azar Manera 7: cae, y en el suelo va a un lado o a otro
+C 0x5D0F que lados hay libres
+C 0x5D17 su cuenta
+C 0x5D1D elige cada tres vueltas
+C 0x5D22 su cuenta
+C 0x5D26 al azar
+L 0x5D42 mueve_abajo_izquierda
+C 0x5D42 que lados hay libres
+C 0x5D45 las tres libres, o no se mueve
+C 0x5D4A a la izquierda
+L 0x5D50 mueve_a_izquierda
+C 0x5D50 a la izquierda
+L 0x5D53 mueve_arriba_izquierda
+C 0x5D53 que lados hay libres
+C 0x5D5B a la izquierda
+L 0x5D61 mueve_abajo
+L 0x5D64 mueve_nada
+L 0x5D65 mueve_arriba
+L 0x5D68 mueve_abajo_derecha
+C 0x5D68 que lados hay libres
+C 0x5D70 a la derecha
+L 0x5D76 mueve_a_derecha
+C 0x5D76 a la derecha
+L 0x5D79 mueve_arriba_derecha
+C 0x5D79 que lados hay libres
+C 0x5D81 a la derecha
+L 0x5D87 pon_columna
+C 0x5D87 su columna
+C 0x5D8A su columna, el bit 8
+L 0x5D8E su_columna
+C 0x5D8E su columna
+C 0x5D91 su columna, el bit 8
+L 0x5D95 estallido Clase 8: cinco dibujos y se acaba
+C 0x5D95 sus marcas
+C 0x5D9E ha dado la vuelta?
+C 0x5DA3 fuera
+L 0x5DAD alrededor_enemigo Lo mismo que alrededor, pero para 2 x 2 letras y mirando el plano, no la pantalla
+C 0x5DAD donde esta en el plano
+C 0x5DB0 la fila de encima
+C 0x5DB6 una fila del plano
+C 0x5DB9 la esquina de la izquierda
+C 0x5DBE libre
+L 0x5DC0 mira_encima
+L 0x5DC7 mira_esquina_derecha
+L 0x5DCE mira_lados
+C 0x5DCE las dos filas del enemigo
+C 0x5DD3 una fila del plano
+C 0x5DD9 la columna de la izquierda
+L 0x5DE0 mira_lado_derecho
+L 0x5DE7 mira_debajo
+C 0x5DE7 la fila de debajo
+L 0x5DF1 mira_suelo
+L 0x5DF8 mira_esquina_final
+L 0x5DFF alrededor_enemigo_guarda
+C 0x5E00 que lados hay libres
+L 0x5E04 cuatro_letras En D, cuatro letras seguidas del plano: la de la izquierda del enemigo, sus dos y la de la derecha
+C 0x5E04 en que letra del byte cae
+C 0x5E08 no es la primera
+C 0x5E0A empieza en el byte anterior
+C 0x5E0F las corre dos bits por letra
+L 0x5E1A cuatro_letras_corre
+C 0x5E1E la segunda: ya estan en su sitio
+L 0x5E22 cuatro_letras_bit
+L 0x5E28 cuatro_letras_baja
+C 0x5E29 la fila siguiente
+B 0x5E2F ===== FIN DE NIVEL =====
+L 0x5E2F mira_final
+C 0x5E2F la fila de Thexder
+C 0x5E32 fila 33?
+C 0x5E35 la columna de Thexder
+C 0x5E39 el nivel, de 0 a 9
+C 0x5E3C el ultimo nivel?
+C 0x5E40 su salida, en la columna 74
+L 0x5E45 final_normal
+C 0x5E45 la de los otros nueve, en la 462
+L 0x5E48 final_columna
+C 0x5E4C de avion y mirando a la derecha
+C 0x5E50 si no, no cuenta
+C 0x5E51 fuera los enemigos
+C 0x5E54 clase 8
+C 0x5E56 el segundo estallido
+C 0x5E59 la ficha de Thexder: su clase
+C 0x5E5D donde cae en la pantalla
+C 0x5E60 la fila 10 de la zona de juego y las dos que siguen, en blanco
+C 0x5E63 las filas del letrero, un byte mas alla
+C 0x5E6D Thexder encima
+C 0x5E70 el escudo, fuera
+C 0x5E72 los sprites del escudo
+C 0x5E78 LEVEL nn COMPLETED
+C 0x5E7B el plano del nivel, o un sitio de paso
+C 0x5E83 un 3 detras del ultimo: una letra de pared
+C 0x5E86 el numero dentro del letrero
+C 0x5E89 la cifra 0
+C 0x5E8B el numero de nivel que se ensena
+L 0x5E8F letrero_decenas
+L 0x5E98 letrero_unidades
+C 0x5E9D 49 pasos
+C 0x5E9F a la derecha de la zona de juego
+C 0x5EA3 interrupciones que van en esta vuelta: a cero
+L 0x5EA6 letrero_paso El letrero entra por la derecha y sale por la izquierda
+C 0x5EA7 el plano del nivel, o un sitio de paso
+C 0x5EAD 18 letras y la de detras
+C 0x5EB0 borra lo que se ha salido
+C 0x5EB3 la fila de encima del letrero
+C 0x5EBB la zona de juego: 21 filas de 36 letras
+C 0x5EBE la fila de debajo del letrero
+C 0x5EC6 a la pantalla
+L 0x5EC9 letrero_espera
+C 0x5EC9 interrupciones que van en esta vuelta
+C 0x5ECD cuatro cuadros por letra
+C 0x5ED4 una letra a la izquierda
+C 0x5ED6 en medio de la pantalla
+C 0x5EDC se para un momento
+C 0x5EDE un momento
+L 0x5EE2 letrero_otro
+C 0x5EE4 ha usado el escudo en este nivel?
+C 0x5EEA no: 30 mas de tope
+C 0x5EEC y al tope
+C 0x5EEF y 100 de energia
+C 0x5EF1 a la barra
+C 0x5EF4 y 100.000 puntos
+C 0x5EF6 al marcador
+L 0x5EFB premio_corto
+C 0x5EFB si: solo 10 mas de tope
+C 0x5EFD y al tope
+L 0x5F00 nivel_siguiente
+C 0x5F05 fila de arriba de la pantalla
+C 0x5F08 columna de la izquierda de la pantalla
+C 0x5F0B columna 15, fila 11
+C 0x5F10 la columna de Thexder
+C 0x5F13 la fila de Thexder
+C 0x5F16 el numero que se ensena no vuelve a empezar
+C 0x5F1A el numero de nivel que se ensena, menos uno
+C 0x5F1D el nivel de verdad
+C 0x5F21 eran los diez?
+C 0x5F25 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x5F28 bit 6: hay que dar la enhorabuena
+C 0x5F2A cada vuelta completa quita 128 al tiempo
+C 0x5F2D hasta 1280
+C 0x5F36 lo que se descuenta del tiempo, 128 por vuelta completa
+L 0x5F39 vuelta_al_segundo
+C 0x5F39 y sigue por el nivel 2: el 1 no se repite
+L 0x5F3B nivel_nuevo
+C 0x5F3B el nivel, de 0 a 9
+C 0x5F3E el nivel siguiente
+C 0x5F41 entra de avion
+C 0x5F43 la ficha de Thexder: su clase
+C 0x5F46 el plano, desplegado
+C 0x5F49 la cuenta de vueltas del juego
+C 0x5F4D el plano, desplegado
+C 0x5F50 la cuenta de vueltas del juego
+C 0x5F54 han sido los diez?
+C 0x5F5D si se ha usado el truco
+C 0x5F60 con el truco no hay enhorabuena
+C 0x5F63 las siete primeras filas
+C 0x5F6A todas iguales
+C 0x5F6D tres textos
+C 0x5F72 los textos
+L 0x5F75 espera_disparo
+C 0x5F75 PUSH TRIGGER
+L 0x5F7A nivel_nuevo_numero
+B 0x5FDF ===== MUERTE Y GAME OVER =====
+L 0x5FDF muere
+C 0x5FE1 los sprites del escudo
+C 0x5FE4 bit 7: la interrupcion deja en paz su figura
+C 0x5FE6 que tercios hay que refrescar; bit 7, esta explotando
+C 0x5FE9 la ficha de Thexder: su clase
+C 0x5FED fila de arriba de la pantalla
+C 0x5FF1 donde esta, en puntos
+C 0x5FF8 un poco mas arriba
+C 0x5FFA la Y de la explosion
+C 0x5FFE el laser, fuera
+C 0x6002 su clase
+C 0x6005 sus marcas
+C 0x6008 su Y
+C 0x600C calla
+C 0x600F 72 estallidos
+L 0x6011 muere_estallido
+C 0x6012 al azar, por encima de el
+C 0x6017 la Y de la explosion
+C 0x601B su Y
+C 0x6022 columnas 14 a 16
+C 0x6024 su X
+C 0x6027 un estallido
+C 0x602A que se muevan
+C 0x602E dos si y dos no
+C 0x6032 sonido 4
+C 0x6034 que suene
+L 0x6037 muere_otro
+C 0x6039 su tamano
+C 0x603E el robot
+C 0x6040 los restos ocupan cuatro filas: el avion se salta la primera
+L 0x6045 muere_robot
+C 0x6045 el plano del nivel, o un sitio de paso
+L 0x6048 pinta_restos
+C 0x6048 el dibujo de los restos
+C 0x604B sin comprimir
+C 0x6050 bytes de la figura: 72 o 96
+C 0x6053 figura 1C
+C 0x6055 la figura de Thexder
+C 0x6058 que tercios hay que refrescar; bit 7, esta explotando
+C 0x605B que la interrupcion copie la figura
+C 0x6060 interrupciones que van en esta vuelta
+L 0x6065 muere_espera
+C 0x6065 que haya pasado
+C 0x6069 fuera estallidos y laser
+C 0x606E un momento
+C 0x6071 GAME OVER
+C 0x6074 en medio de la pantalla
+C 0x607A a la VRAM
+C 0x607E aviso de que la melodia ha acabado: a cero
+C 0x6081 sonido 5: la melodia de GAME OVER
+C 0x6083 que suene
+L 0x6086 fin_espera
+C 0x6086 un boton
+C 0x608B la melodia avisa de que ha acabado
+C 0x6093 un momento
+L 0x6096 fin_portada
+C 0x6096 silencio
+C 0x609D las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto: a cero
+C 0x60A0 otra partida
+B 0x6105 ===== EL LASER =====
+L 0x6105 apunta El robot dispara solo al enemigo que toque, alternando entre todos los que hay a ese lado
+C 0x6105 el avion dispara recto
+C 0x610A por el que se quedo la vez anterior
+C 0x610E da la vuelta entera a las fichas
+L 0x6110 apunta_mira
+C 0x6110 su clase
+C 0x6114 libre
+C 0x6116 ya no quedan enemigos: vuelve al principio
+C 0x611A la ficha de Thexder: su clase
+L 0x611E apunta_otra
+C 0x6125 no hay ninguno
+C 0x6129 dispara de frente
+C 0x612F -16: hacia la izquierda
+C 0x6131 las dos bocas, a la izquierda
+L 0x6136 apunta_derecha
+C 0x6136 16 puntos a la derecha
+L 0x613B apunta_de_frente
+C 0x613B sin desviarse
+C 0x613E la pendiente del laser
+C 0x6141 lo que avanza el laser hacia el otro lado
+C 0x6145 hacia donde sale: 1 a la derecha, 2 arriba, 4 mas de alto que de lado: a cero
+C 0x6148 el dibujo del laser
+C 0x614B lo que avanza el laser en Y, o lo que le sobra
+C 0x614F primer punto con el que toca el laser
+C 0x6153 segundo punto con el que toca el laser
+L 0x6157 apunta_a_este
+C 0x6157 sus marcas
+C 0x615A en marcha y en la pantalla
+C 0x6160 su columna, por dos
+C 0x6163 su columna, el bit 8
+C 0x6168 la de Thexder, por dos y una mas: el centro
+C 0x616B su columna, el bit 8
+C 0x6173 lo que hay en medio
+C 0x6175 a que lado
+C 0x6177 solo vale el lado al que mira
+C 0x617D a la izquierda
+L 0x6184 apunta_lado_derecho
+L 0x618B apunta_vale
+C 0x618B la proxima vez empieza por el siguiente
+C 0x6192 por que enemigo sigue buscando el laser
+C 0x619A bit 0 de C: esta a la derecha
+C 0x619C sin signo
+L 0x619E apunta_filas
+C 0x619F lo mismo con las filas
+C 0x61A6 su fila
+C 0x61B2 bit 1: esta por encima
+L 0x61B6 apunta_mayor
+C 0x61B6 filas por 256, para dividir
+C 0x61BE cual de las dos es mayor?
+C 0x61C1 bit 2: mas de alto que de lado
+L 0x61C5 apunta_limite
+C 0x61C6 por debajo y mas de alto que de lado
+L 0x61D0 apunta_demasiado
+C 0x61D1 hacia abajo no dispara si la linea es mas vertical que dos a uno
+C 0x61D5 no hay disparo
+C 0x61D6 las marcas del primer trozo del laser: a cero
+L 0x61DA apunta_divide
+C 0x61DB la pendiente
+C 0x61DF la pendiente del laser
+C 0x61E3 ocho pendientes
+L 0x61E8 apunta_pendiente Cual de las ocho es
+C 0x61EE menor que esta
+L 0x61F4 apunta_dibujo
+C 0x61F7 cuatro letras por sprite
+C 0x61FD pasa al otro octavo de vuelta
+L 0x6201 apunta_reflejo
+L 0x620B apunta_reflejo_2
+L 0x620F apunta_espejo
+C 0x6213 los dibujos en espejo van detras
+L 0x6217 apunta_guarda
+C 0x6217 el dibujo del laser
+C 0x621B mas de media vuelta: por el otro lado
+L 0x6227 apunta_boca
+L 0x6228 apunta_boca_ya
+C 0x6228 dos bytes por cada cuatro
+C 0x622C donde mira si ha tocado algo: dos puntos del sprite, media cifra cada coordenada
+C 0x6236 segun el cuadrante
+C 0x623F ocho puntos mas abajo
+L 0x6249 boca_en_espejo
+C 0x624D la media cifra baja se da la vuelta
+C 0x6251 16 menos ella
+C 0x6255 y con la alta de antes
+C 0x6257 lo mismo con la X
+C 0x625F 8 menos...
+C 0x6263 ...y 8 mas
+C 0x6266 los dos puntos, ya en espejo
+L 0x6267 boca_cruza
+C 0x6271 vertical hacia abajo
+C 0x6275 hacia la derecha y sin desviarse
+C 0x6279 a la derecha del todo
+L 0x627F boca_cambia
+C 0x627F los dos puntos, al reves
+L 0x6282 boca_guarda
+C 0x6283 primer punto con el que toca el laser
+C 0x6287 segundo punto con el que toca el laser
+C 0x628B la pendiente del laser
+C 0x628E por 16: lo que avanza cada trozo del laser
+C 0x6292 hacia arriba o hacia abajo?
+L 0x6296 avanza_al_reves
+C 0x629B cero menos HL: hacia el otro lado
+C 0x629E el acarreo, al byte alto
+L 0x62A3 avanza_mira
+L 0x62A8 avanza_lado
+C 0x62AC 16 puntos por trozo
+L 0x62B7 avanza_apunta
+L 0x62BB avanza_izquierda
+C 0x62BB -16
+L 0x62C8 avanza_guarda
+C 0x62C8 la pendiente del laser
+C 0x62CB lo que avanza el laser hacia el otro lado
+C 0x62CF lo que avanza el laser en Y, o lo que le sobra
+C 0x62D3 hacia donde sale: 1 a la derecha, 2 arriba, 4 mas de alto que de lado
+L 0x6309 laser Clase 2: el primer trozo del laser
+C 0x6309 la ficha de Thexder: su clase
+C 0x630C el robot
+C 0x6311 el avion
+C 0x6315 clase 2
+C 0x6319 no se dispara
+C 0x6322 las figuras 0 a 7 son los ocho rumbos
+C 0x6328 ocho bytes por rumbo
+C 0x6332 su Y
+C 0x6336 su Y
+C 0x6339 X
+C 0x633B su X
+C 0x633E dibujo
+C 0x6340 su dibujo
+C 0x6343 lo que avanza hacia abajo
+C 0x6345 lo que avanza el laser en Y, o lo que le sobra
+C 0x6348 y de lado
+C 0x634A lo que avanza el laser hacia el otro lado
+C 0x634D los dos puntos con los que toca
+C 0x634F primer punto con el que toca el laser
+C 0x6354 segundo punto con el que toca el laser
+C 0x6357 ha tocado algo?
+L 0x635B laser_apagado
+C 0x635F su color
+L 0x63A4 laser_sigue Clase 3: los otros siete trozos, cada uno a partir del anterior
+C 0x63A4 las marcas del primer trozo del laser
+C 0x63A8 no se dispara
+C 0x63AC el de antes esta apagado: este tambien
+L 0x63B2 laser_sigue_apagado
+C 0x63B6 su color
+L 0x63BB laser_sigue_ya
+C 0x63C5 copia la ficha de antes: marcas, sitio, dibujo y color
+C 0x63CE la ficha del primer trozo del laser
+C 0x63D1 el avion
+C 0x63D5 avanza lo mismo
+C 0x63D8 su Y
+C 0x63DE lo que avanza el laser hacia el otro lado
+C 0x63E1 su X
+L 0x63E9 laser_del_robot
+C 0x63ED hacia donde sale: 1 a la derecha, 2 arriba, 4 mas de alto que de lado
+C 0x63F0 mas de alto que de lado?
+C 0x63F4 lo que avanza el laser hacia el otro lado
+C 0x63F7 su X
+C 0x63FD la pendiente
+C 0x6400 lo que sobraba del trozo de antes
+C 0x6404 su Y
+C 0x6407 avanza, con decimales
+C 0x6409 lo que avanza el laser en Y, o lo que le sobra
+C 0x640C su Y
+L 0x6411 laser_vertical
+C 0x6411 lo que avanza el laser hacia el otro lado
+C 0x6414 su Y
+C 0x641A la pendiente
+C 0x641D lo que avanza el laser en Y, o lo que le sobra
+C 0x6421 su X
+C 0x6426 lo que avanza el laser en Y, o lo que le sobra
+C 0x6429 su X
+L 0x642C laser_toca
+C 0x6430 se ha salido de la pantalla?
+C 0x6433 redondea su sitio a 16 puntos
+C 0x6439 a menos de 4, a lo de abajo; si no, a lo de arriba
+L 0x6442 laser_y_alta
+L 0x6444 laser_x
+C 0x6445 su X
+L 0x6454 laser_x_alta
+L 0x6456 laser_puntos
+C 0x6457 dos puntos del sprite
+C 0x645A y se miran los dos
+L 0x645C laser_punto
+C 0x6460 la X
+C 0x6462 su X
+C 0x6467 la Y
+C 0x646F su Y
+C 0x6474 el punto que se mira
+C 0x6478 que letra hay ahi
+C 0x647D pared o suelo: se acaba el laser
+C 0x6482 cero, nada
+C 0x6484 de la 10 en adelante, un enemigo
+L 0x648D laser_da
+C 0x648D la letra dice en que cuarto del enemigo ha dado
+C 0x6492 es la fila de abajo: una mas arriba
+L 0x6496 laser_da_esquina
+C 0x6496 y la columna
+C 0x649B la letra de arriba a la izquierda
+C 0x649D busca de quien es
+C 0x64A4 42 fichas
+L 0x64A6 laser_busca
+C 0x64A6 donde cae en la zona de juego
+C 0x64AC donde cae, la parte alta
+C 0x64B2 libre
+C 0x64B8 sus marcas
+C 0x64BB en marcha y en la pantalla
+C 0x64C1 los golpes que aguanta
+C 0x64C4 le quedan golpes?
+C 0x64C7 uno menos
+C 0x64CA sus puntos, y si va disfrazado
+C 0x64CD y si iba disfrazado de pared, se descubre
+C 0x64CF sus puntos, y si va disfrazado
+L 0x64D4 laser_destruye
+C 0x64DA fuera del plano
+C 0x64DF la ficha, libre
+C 0x64E0 su clase
+C 0x64E3 sus marcas
+C 0x64E6 su linea en la lista
+C 0x64E9 su linea en la lista, la parte alta
+C 0x64EC FD en la lista: no vuelve a salir
+C 0x64EE su tipo
+C 0x64F1 el trozo de pared
+C 0x64F3 se va sin mas
+C 0x64F5 sus puntos, y si va disfrazado
+C 0x64F8 sus puntos
+C 0x64FA al marcador
+C 0x64FD sonido 4
+C 0x64FF que suene
+C 0x6502 lo que da
+C 0x6505 la mitad alta
+C 0x6511 a la energia
+C 0x6515 la energia que hay que sumar o quitar en esta vuelta
+C 0x6518 la baja, al tope
+C 0x651B y al tope
+L 0x6520 laser_busca_otro
+L 0x6524 laser_tocado
+L 0x6525 pon_estallido El siguiente de los cinco
+C 0x6525 cual de los cinco estallidos toca
+C 0x6528 en rueda
+L 0x652D pon_estallido_ya
+C 0x652E cual de los cinco estallidos toca
+C 0x6536 cual de los cinco
+C 0x6541 cinco dibujos
+C 0x6544 sus figuras
+C 0x6547 sus figuras, la parte alta
+C 0x654A una vuelta cada uno
+C 0x654E vueltas hasta la figura siguiente
+C 0x6552 por que figura va
+C 0x6556 cuantas figuras tiene
+C 0x655A el sprite 80
+C 0x655E rojo; la interrupcion lo cambia
+C 0x6562 en el sitio del laser
+C 0x6568 su X
+C 0x656E en marcha
+L 0x6574 laser_pared
+L 0x6575 laser_se_acaba
+C 0x6575 que tercios hay que refrescar; bit 7, esta explotando
+C 0x6578 si es la explosion de Thexder, no hay laser que apagar
+C 0x657B este trozo se apaga, y con el los que van detras
+C 0x657F su Y
+L 0x658E laser_del_centro Clase 4: el primer trozo, el que tapa Thexder
+C 0x658E la ficha de Thexder: su clase
+C 0x6593 el avion
+C 0x6598 ni robot ni avion
+C 0x659B clase 4
+C 0x659F sus marcas
+C 0x65A4 a la altura de Thexder
+C 0x65A7 su Y
+C 0x65AA en el centro
+C 0x65B4 donde empieza el laser
+C 0x65B7 el dibujo que ha elegido apunta
+C 0x65BA su dibujo
+C 0x65BD recto?
+L 0x65C7 laser_del_centro_2
+C 0x65C7 un punto a la izquierda
+L 0x65CA laser_del_centro_sigue
+L 0x65CD letra_en_el_punto La letra que hay en la Y de B y la X de C
+C 0x65CE por debajo de la zona de juego
+C 0x65D6 nada
+L 0x65D8 letra_ahi
+C 0x65D8 entre ocho y por dos
+C 0x65E1 la tabla de filas
+C 0x65E8 la zona de juego: 21 filas de 36 letras
+C 0x65F0 entre ocho
+C 0x65F7 las letras que sobran por la izquierda
+B 0x6600 ===== PORTADA =====
+L 0x6600 portada
+C 0x6606 sonido 3: la misma musica que en la partida
+C 0x6608 que suene
+C 0x660B quince pasos
+L 0x660D portada_sube El logotipo sube desde abajo
+C 0x660D una fila mas arriba
+C 0x6610 lo que ha subido el logotipo
+C 0x6615 lo que ha subido el logotipo
+C 0x6619 las cinco lineas del logotipo
+C 0x661E los textos
+C 0x6621 interrupciones que van en esta vuelta
+L 0x6624 portada_espera
+C 0x6625 dos cuadros por paso
+C 0x6630 un momento
+C 0x6633 ahora, con los tres textos
+C 0x6638 los textos
+C 0x663B con el truco no hay record
+C 0x6646 puntos a cero
+C 0x6647 los puntos, en decimal
+C 0x664B los puntos, segundo byte
+C 0x6653 que tercios hay que refrescar; bit 7, esta explotando
+C 0x6656 lo que queda de escudo
+C 0x6659 si se ha usado el truco
+C 0x665C esto solo borra la mitad: la otra, en 0x6682
+C 0x665F la primera ficha de enemigo
+C 0x6662 por que enemigo sigue buscando el laser
+C 0x6665 57 columnas: no se llega a ver
+C 0x6668 columna de la izquierda de la pantalla
+C 0x666B fila de arriba de la pantalla
+C 0x666E nivel 1
+C 0x6670 el nivel, de 0 a 9
+C 0x6673 el numero de nivel que se ensena, menos uno
+C 0x6676 100 de energia y 100 de tope
+C 0x6679 la energia
+C 0x667C el tope de energia, ENMAX
+C 0x667F ninguna vuelta completa
+C 0x6682 lo que se descuenta del tiempo, 128 por vuelta completa
+L 0x6685 portada_boton
+C 0x668A la musica se va apagando
+C 0x6690 los textos, sin subir
+C 0x6693 el marcador
+C 0x6698 los textos
+C 0x669E once filas: solo borra el logotipo hasta media pantalla
+C 0x66A2 todas iguales
+L 0x66A5 mira_disparo Cero mientras no se pulse un boton de nuevo
+C 0x66A5 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x66A8 bit 7: ya se habia soltado
+C 0x66B1 suelto
+C 0x66B3 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+L 0x66B6 disparo_no
+L 0x66B8 disparo_mira
+C 0x66BC las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+C 0x66BF atendido
+C 0x66C1 las marcas de la partida: bit 1, se acabo; bit 6, los diez niveles; bit 7, boton suelto
+L 0x66C5 boton_pulsado
+C 0x66C5 un cuadro
+C 0x66C6 el mando y las teclas
+C 0x66C9 los botones y direcciones, a 0 lo pulsado
+C 0x66CC cualquiera de los dos
+L 0x66D1 pinta_textos B textos de la lista HL
+C 0x66D8 cuantas letras
+C 0x66DC en que sitio de la VRAM
+C 0x66E2 lo que ha subido el logotipo
+C 0x66E8 si no sube, sin mas
+C 0x66EA que se pinte
+L 0x66ED pinta_texto_movido
+C 0x66EF no por encima del marcador
+L 0x66F6 pinta_texto_ya
+C 0x66F8 aun no asoma
+C 0x66FA a la VRAM
+L 0x66FD pinta_texto_otro
+L 0x6702 clave_wao W, A, O y SELECT, y ninguna mas de esas cuatro filas del teclado
+C 0x6702 fila 2...
+C 0x6707 ...A
+C 0x670A fila 4...
+C 0x670F ...O
+C 0x6712 fila 5...
+C 0x6717 ...W
+C 0x671A fila 7...
+C 0x671F ...SELECT
+C 0x6722 una vez por partida
+C 0x6724 si se ha usado el truco
+B 0x685E ===== DIBUJOS =====
+L 0x685E carga_thexder Las figuras de Thexder: las que miran a la derecha estan en la ROM y las otras se hacen en espejo
+C 0x685E sueltas de su compresion
+C 0x6861 el plano del nivel, o un sitio de paso
+C 0x6864 sin comprimir
+C 0x6867 el plano del nivel, o un sitio de paso
+C 0x686A la RAM de los dibujos
+C 0x686D cinco figuras de avion
+L 0x686F separa_aviones
+C 0x686F 72 bytes de dibujo y 72 de color
+C 0x6874 deja 72 para el espejo
+C 0x687D nueve de robot
+L 0x687F separa_robots
+C 0x687F 96 y 96
+C 0x6884 y 96 para el espejo
+C 0x688D de aqui
+C 0x6891 aqui
+L 0x6897 espejo_avion
+C 0x6898 tres filas
+C 0x689E la figura siguiente
+C 0x68A7 los robots ocupan mas: su hueco esta 48 bytes mas alla
+L 0x68AE espejo_robot
+C 0x68AF cuatro filas
+L 0x68BE carga_avion_abajo La figura del avion hacia abajo, que va aparte
+C 0x68C1 un sitio de paso
+C 0x68C4 sin comprimir
+C 0x68C7 un sitio de paso
+C 0x68CA en su sitio
+C 0x68CD solo el dibujo; los colores se quedan en EA48
+L 0x68D3 espejo Una fila de tres letras, al reves
+C 0x68D3 ocho lineas
+L 0x68D5 espejo_linea
+C 0x68D6 las tres letras, 24 bits
+L 0x68E1 espejo_bit
+C 0x68E1 salen por la derecha y entran por la derecha
+C 0x68E3 pasa al segundo byte
+C 0x68E5 y al tercero
+C 0x68E6 el que sale entra por la derecha del otro lado
+C 0x68F2 veinticuatro veces
+L 0x6906 prepara_video
+C 0x6906 copia del registro 1 y permiso para la interrupcion
+C 0x6909 bit 2: la interrupcion no toca la VRAM
+C 0x690B copia del registro 1 y permiso para la interrupcion
+C 0x6911 que no quede una interrupcion a medias
+C 0x6914 los ocho registros
+L 0x691B prepara_registro
+C 0x6925 letras y logotipo
+C 0x6928 el plano del nivel, o un sitio de paso
+C 0x692B sin comprimir
+C 0x692E 159 letras
+C 0x6934 en los tres tercios
+C 0x6939 a la VRAM
+C 0x6943 a la VRAM
+C 0x694B a la VRAM
+C 0x694E y sus colores
+C 0x6951 el plano del nivel, o un sitio de paso
+C 0x6954 sin comprimir
+C 0x6957 el plano del nivel, o un sitio de paso
+C 0x6962 a la VRAM
+C 0x696C a la VRAM
+C 0x6974 a la VRAM
+C 0x6977 los sprites, con otra marca de compresion
+C 0x697A el plano del nivel, o un sitio de paso
+C 0x6980 el plano del nivel, o un sitio de paso
+C 0x6984 que sprite es cada uno
+L 0x6987 prepara_sprite
+C 0x6988 FF: el final
+C 0x698F el que va en espejo
+C 0x6992 0: no tiene
+L 0x6998 prepara_sprite_ya
+C 0x6999 su sitio en la VRAM
+C 0x699F 32 bytes
+C 0x69A3 a la VRAM
+L 0x69AF prepara_estallidos
+C 0x69AF los ocho ultimos: estallidos y escudo
+C 0x69B2 sprites 80 a 9C
+C 0x69B8 a la VRAM
+C 0x69BB copia del registro 1 y permiso para la interrupcion
+C 0x69C0 copia del registro 1 y permiso para la interrupcion
+L 0x69C4 sprite_en_espejo
+C 0x69C9 un sitio de paso
+C 0x69CC 32 lineas
+L 0x69CE sprite_espejo_linea
+C 0x69CF de izquierda a derecha, los ocho bits
+C 0x69ED su sitio en la VRAM
+C 0x69F0 y las dos mitades cambiadas
+C 0x69F7 a la VRAM
+C 0x6A00 un sitio de paso
+C 0x6A06 a la VRAM
+L 0x6A0A sitio_del_sprite
+C 0x6A0D ocho bytes por numero
+C 0x6A10 los dibujos de sprite
+L 0x6A41 monta_plano Trozos de columna, columnas y lista de enemigos
+C 0x6A41 aqui, los trozos
+L 0x6A44 suelta_trozos
+C 0x6A48 5x: repetir
+L 0x6A51 suelta_repite
+C 0x6A55 cero veces: se acabo
+C 0x6A5B cuatro letras por byte
+L 0x6A5D suelta_reparte
+C 0x6A5D los dos bits, cuatro veces
+L 0x6A68 suelta_llena
+L 0x6A6E monta_columnas
+C 0x6A6E el plano, vacio
+C 0x6A71 el plano, un byte mas alla
+C 0x6A7B que trozo va en cada columna
+C 0x6A80 veces que falta repetir la columna: a cero
+C 0x6A84 el plano del nivel, o un sitio de paso
+C 0x6A87 120 bytes de ancho
+L 0x6A89 monta_byte
+C 0x6A8A cuatro letras por byte
+L 0x6A8C monta_letra
+C 0x6A8D en que letra del byte
+C 0x6A8E que letra del byte se monta
+C 0x6A92 las 44 letras de la columna, sueltas
+C 0x6A97 una columna suelta, 44 letras
+L 0x6A9C monta_fila
+C 0x6A9F se junta con las otras tres
+C 0x6AA1 la letra siguiente de la columna
+C 0x6AA2 una fila del plano
+C 0x6AAD el byte siguiente
+C 0x6AAE tambien 120 veces
+L 0x6AB1 monta_enemigos
+C 0x6AB4 donde esta la lista de enemigos
+C 0x6AB8 cuantos son
+C 0x6ABB la lista de enemigos del nivel
+C 0x6ABE cuatro listas: una por cada byte de la ficha
+L 0x6AC0 monta_lista
+L 0x6AC5 monta_dato
+C 0x6AC8 FF: repetir
+C 0x6ACD cuatro bytes por enemigo
+L 0x6AD1 monta_dato_otro
+C 0x6AD6 la lista siguiente empieza un byte mas alla
+L 0x6ADB monta_repite
+C 0x6ADC un sitio de paso
+C 0x6AE3 cuantos quedan
+C 0x6AEB un sitio de paso
+L 0x6AEE monta_repite_uno
+C 0x6AEF el mismo valor
+C 0x6AF0 en el enemigo siguiente
+L 0x6AF9 ajusta_enemigos
+C 0x6AF9 la lista de enemigos del nivel
+L 0x6AFF ajusta_uno
+C 0x6AFF sus golpes en la lista
+C 0x6B04 15 golpes...
+C 0x6B08 ...son 99
+C 0x6B0C y se marca
+L 0x6B10 ajusta_columna
+C 0x6B10 su columna en la lista
+C 0x6B13 su tipo en la lista
+C 0x6B16 nueve bits de columna
+C 0x6B1A su columna en la lista
+C 0x6B1D su tipo en la lista
+C 0x6B20 no es la primera vuelta?
+C 0x6B27 todos aguantan 15
+C 0x6B2C sus golpes en la lista
+L 0x6B2F ajusta_otro
+C 0x6B36 FF: el final
+L 0x6B3B suelta_columna Las 44 letras de la columna siguiente
+C 0x6B3B repitiendo?
+C 0x6B42 veces que falta repetir la columna
+C 0x6B45 el mismo trozo
+L 0x6B4B columna_nueva
+C 0x6B4C FF: repetir
+C 0x6B52 el trozo que se repite
+C 0x6B59 cuantas quedan
+L 0x6B5D columna_busca
+C 0x6B5F 11 bytes por trozo
+C 0x6B62 un trozo antes del primero
+L 0x6B65 columna_multiplica
+C 0x6B68 una columna suelta, 44 letras
+L 0x6B6D columna_byte
+C 0x6B6F la primera letra
+L 0x6B71 columna_letra_1
+C 0x6B78 la segunda
+L 0x6B7C columna_letra_2
+C 0x6B83 la tercera
+C 0x6B8C la cuarta
+C 0x6B94 y ahora, a su sitio dentro del byte del plano
+L 0x6B99 columna_coloca
+C 0x6B9A que letra del byte se monta
+L 0x6BA1 columna_corre
+L 0x6BA7 columna_otra
+C 0x6BA7 la letra siguiente
+C 0x6BAC el trozo siguiente
+L 0x6BAE carga_enemigos Los dibujos de los tipos que diga la lista DE
+C 0x6BAF todos, sueltos de su compresion
+C 0x6BB2 la RAM de los dibujos
+C 0x6BB5 sin comprimir
+C 0x6BB8 el tipo 2A es una letra de la pared del nivel, cuatro veces
+L 0x6BBD pared_dibujo
+C 0x6BBD el dibujo de la pared
+C 0x6BC8 y sus colores
+L 0x6BCD pared_color
+C 0x6BCD el color de la pared
+C 0x6BD9 desde la letra 60
+L 0x6BDC carga_tipo
+C 0x6BDE FF: el final
+C 0x6BE3 el tipo 0, siempre en la 10
+L 0x6BE6 carga_tipo_ya
+C 0x6BEB en que letra empieza cada tipo
+C 0x6BF3 tres bytes por tipo
+C 0x6BF6 cuantos dibujos tiene y donde
+L 0x6C00 carga_dibujo
+C 0x6C01 dos bits por dibujo; 0, no hay mas
+C 0x6C07 1: tal cual
+C 0x6C0B 2: tal cual y en espejo
+C 0x6C0F 3: tal cual y cabeza abajo
+C 0x6C14 cuatro letras por dibujo
+L 0x6C1F carga_tipo_otro
+L 0x6C23 carga_y_espejo
+C 0x6C29 un sitio de paso
+C 0x6C2D las dos mitades
+L 0x6C2F espejo_mitad
+L 0x6C31 espejo_par
+C 0x6C37 dieciseis puntos
+L 0x6C39 espejo_punto
+C 0x6C3D de la derecha de uno a la derecha del otro: queda al reves
+C 0x6C46 los dieciseis
+C 0x6C51 las otras dos letras
+C 0x6C58 sus colores
+L 0x6C5F espejo_colores
+L 0x6C61 espejo_color
+C 0x6C64 cambia una letra por la otra
+C 0x6C7D un sitio de paso
+L 0x6C80 sube_dibujo_hecho
+L 0x6C85 sube_dibujo
+C 0x6C85 los colores estan 2688 bytes mas alla
+L 0x6C88 sube_dibujo_a
+C 0x6C88 lo que hay entre dibujo y color
+C 0x6C8C cuatro letras
+C 0x6C8F un sitio de paso
+C 0x6C98 ocho bytes por letra
+C 0x6C9C las cuatro siguientes
+L 0x6CA0 sube_tres_tercios
+C 0x6CA2 el dibujo, en los tres tercios
+L 0x6CA4 sube_un_tercio
+C 0x6CA7 un sitio de paso
+C 0x6CAB a la VRAM
+C 0x6CBC y el color
+C 0x6CC1 lo que hay entre dibujo y color
+L 0x6CC8 sube_color_tercio
+C 0x6CCB un sitio de paso
+C 0x6CCF a la VRAM
+L 0x6CDE carga_y_cabeza_abajo
+C 0x6CE4 un sitio de paso
+C 0x6CEB lo mismo con los colores
+C 0x6CF9 un sitio de paso
+L 0x6CFE cabeza_abajo
+L 0x6D00 cabeza_abajo_linea
+C 0x6D03 la mitad de arriba, abajo
+C 0x6D0F y la de abajo, arriba
+L 0x6D1F carga_suelos Las tres letras del nivel: 1, el suelo que hace daño; 2 y 3, pared
+C 0x6D22 el plano del nivel, o un sitio de paso
+C 0x6D25 sin comprimir
+C 0x6D28 los colores, 240 bytes mas alla
+C 0x6D2B lo que hay entre dibujo y color
+C 0x6D2F tres letras
+C 0x6D32 un sitio de paso
+C 0x6D36 el nivel, de 0 a 9
+C 0x6D39 24 bytes por nivel
+C 0x6D42 el plano del nivel, o un sitio de paso
+C 0x6D47 letra 1
+C 0x6D4A en los tres tercios
+C 0x6D4E la letra 3, la pared
+C 0x6D52 se guarda para los trozos de pared que se rompen
+C 0x6D5A y su color
+L 0x6D64 suelta_con_55 Lo mismo, con 55 de marca
+L 0x6D68 suelta Descomprime de HL a DE: bytes tal cual, o FF, valor y cuantos. Dos FF, final
+L 0x6D6A suelta_mira
+L 0x6D70 suelta_otro
+L 0x6D73 suelta_marca
+C 0x6D75 dos marcas seguidas: el final
+L 0x6D79 suelta_repetido
+B 0xBA9C ===== MUSICA Y SONIDOS =====
+L 0xBA9C musica Un paso: cinco voces, tres canales
+C 0xBA9C mezclador: tono en los tres canales, sin ruido
+C 0xBA9E el mezclador
+C 0xBAA2 los tres volumenes, a cero
+C 0xBAA5 el volumen del canal B
+C 0xBAA8 el volumen del canal C
+C 0xBAAB la primera de las cinco voces
+C 0xBAAF cinco voces
+L 0xBAB1 musica_voz
+C 0xBAB2 las marcas de la voz
+C 0xBAB6 callada
+C 0xBAB8 lo que queda del paso
+C 0xBABD cuadros por paso
+C 0xBAC0 cuadros que faltan del paso
+C 0xBAC3 un paso mas
+C 0xBAC9 lo que dura la nota
+C 0xBACC la nota siguiente
+L 0xBACF musica_suena
+C 0xBACF su volumen
+C 0xBAD2 y al canal que le toca: la ultima voz que escribe es la que se oye
+L 0xBAD5 musica_apagandose
+C 0xBAD5 se esta apagando?
+C 0xBADB a que ritmo se apaga
+C 0xBADE cada tanto...
+C 0xBAE6 ...un punto menos de volumen
+C 0xBAEB pero sin llegar a cero
+L 0xBAEE musica_otra
+C 0xBAF6 los once registros, al PSG
+L 0xBAFA musica_registro
+L 0xBB05 siguiente_nota
+C 0xBB05 por donde va la partitura
+C 0xBB08 por donde va, la parte alta
+L 0xBB0C lee_partitura Cada orden vuelve aqui: 0xBB1B mete la direccion en la pila
+C 0xBB0E menos de 80: una nota
+C 0xBB10 la nota
+C 0xBB13 de DF en adelante, una duracion
+C 0xBB19 80 a 8D: una orden
+C 0xBB22 su rutina
+C 0xBB25 lo que lleva detras
+L 0xBB43 orden_salta 80: sigue en otra direccion
+C 0xBB44 el byte alto de la direccion
+C 0xBB47 DE, donde hay que seguir leyendo
+C 0xBB48 uno atras: la vuelta suma uno
+L 0xBB4A orden_repite 81: salta mientras le queden veces
+C 0xBB4A las repeticiones que quedan
+L 0xBB51 orden_acaba 82: la voz calla
+C 0xBB51 las marcas de la voz
+C 0xBB55 fuera las dos vueltas que hay en la pila
+L 0xBB5A orden_envolvente 84
+C 0xBB5A su envolvente
+L 0xBB5E orden_transporta 85: sube o baja las notas
+C 0xBB5E el transporte
+L 0xBB65 orden_veces 87: cuantas veces repite 81
+C 0xBB65 las repeticiones que quedan
+L 0xBB69 orden_ruido 88: el tono del ruido
+C 0xBB69 el tono del ruido
+L 0xBB6D orden_marcas 89
+C 0xBB6D las marcas de la voz
+L 0xBB71 orden_volumen 83
+C 0xBB71 su volumen
+L 0xBB75 orden_avisa 8A: avisa al juego. La melodia de GAME OVER, cuando acaba
+C 0xBB77 aviso de que la melodia ha acabado
+C 0xBB7A no lleva nada detras
+L 0xBB7C orden_pasos_de_tono 8B: cada tantas notas cambia el transporte, segun una tabla
+C 0xBB80 cuantas faltan
+C 0xBB84 por donde va la tabla
+C 0xBB8A por donde va la tabla de tonos
+C 0xBB91 se suma a lo que haya
+C 0xBB98 y cuantas hasta el siguiente
+C 0xBB99 notas hasta el cambio de tono
+L 0xBB9D orden_apaga 8C: que se vaya apagando a esa velocidad
+C 0xBB9D a que ritmo se apaga
+C 0xBBA0 la cuenta para apagarse
+L 0xBBA9 orden_canal 86. No la usa ninguna partitura
+C 0xBBA9 su canal
+L 0xBBAD orden_pasos_de_tono_empieza 8D: la tabla, desde el principio
+C 0xBBAD notas hasta el cambio de tono
+C 0xBBB1 por donde va la tabla de tonos
+L 0xBBB7 nota
+C 0xBBB9 0: silencio
+C 0xBBBE la suma del transporte
+L 0xBBC3 nota_octava
+C 0xBBC3 doce por octava
+L 0xBBCC nota_periodo
+C 0xBBCC el periodo de la octava mas baja
+C 0xBBCF de la tabla
+C 0xBBD5 es esa
+L 0xBBD7 nota_sube
+C 0xBBD7 la mitad por cada octava
+L 0xBBDD nota_guarda
+C 0xBBDD el periodo, la parte alta
+C 0xBBE0 el periodo
+L 0xBBE5 nota_dura
+C 0xBBE5 E0 en adelante: trae su duracion
+C 0xBBE7 si no, la de la nota anterior
+C 0xBBEC los pasos dados
+C 0xBBEF por donde va la envolvente
+C 0xBBF2 no la trae
+C 0xBBF4 quince duraciones
+L 0xBBFB nota_apunta
+C 0xBBFB por donde va, la parte alta
+C 0xBBFE por donde va la partitura
+C 0xBC01 los pasos de la nota
+C 0xBC04 la duracion de antes
+C 0xBC07 cuadros por paso
+C 0xBC0A cuadros que faltan del paso
+L 0xBC0E volumen_de_la_voz
+C 0xBC0E su envolvente
+C 0xBC12 sin envolvente
+C 0xBC15 su tabla
+C 0xBC1F por que punto va
+C 0xBC24 el bit 7 cierra: se queda en el ultimo
+C 0xBC28 por donde va la envolvente
+L 0xBC2D envolvente_quieta
+L 0xBC2E envolvente_resta
+C 0xBC2F 15 menos el valor
+C 0xBC33 su volumen
+C 0xBC36 se resta al volumen de la voz
+C 0xBC39 no baja de cero
+L 0xBC3A volumen_apunta
+C 0xBC3A el volumen que suena
+L 0xBC3E volumen_fijo
+C 0xBC3E su volumen
+L 0xBC43 al_canal
+C 0xBC43 las marcas de la voz
+C 0xBC46 el periodo
+C 0xBC49 el periodo, la parte alta
+C 0xBC4C un periodo cero es silencio
+C 0xBC50 el volumen que suena
+L 0xBC53 al_canal_suena
+C 0xBC53 su canal
+C 0xBC56 lleva ruido?
+C 0xBC5C el tono del ruido
+C 0xBC5F el ruido
+C 0xBC62 ruido solo en el canal B, y los tres tonos
+C 0xBC64 el mezclador
+L 0xBC67 al_canal_volumen
+C 0xBC67 los tres volumenes
+C 0xBC6B el volumen que suena
+C 0xBC6F dos registros por canal
+C 0xBC71 copia de los registros del PSG
+B 0xBC79 ===== PEDIR SONIDOS =====
+L 0xBC79 calla_todo
+C 0xBC7A copia de los registros del PSG
+L 0xBC7D calla_voces
+C 0xBC7F la primera de las cinco voces
+C 0xBC83 22 bytes por voz
+L 0xBC89 calla_voz
+C 0xBC89 las marcas de la voz
+C 0xBC92 y el mezclador, cerrado
+L 0xBC99 suena A: 1 la musica, 2 el laser, 3 la portada, 4 un golpe o estallido, 5 GAME OVER, 6 el escudo, 7 un golpe con escudo
+C 0xBC9E que la musica no lo pille a medias
+C 0xBC9F con todo guardado: se puede pedir desde cualquier sitio
+C 0xBCA2 y sigue la musica
+L 0xBCA9 suena_ya
+C 0xBCAC de la tabla
+C 0xBCAF cuantas voces
+L 0xBCB1 suena_voz
+C 0xBCB4 22 bytes por voz: por 2, por 2, mas uno, por 2, mas uno y por 2
+C 0xBCBE la primera de las cinco voces
+C 0xBCC7 si pide callarla
+C 0xBCCC bit 6: a esta no se la interrumpe
+C 0xBCD3 marcas, volumen, envolvente, velocidad, canal y partitura
+C 0xBCD6 sin transporte
+C 0xBCD7 el transporte
+C 0xBCDA los pasos dados
+C 0xBCDD que empiece en el paso siguiente
+C 0xBCDE cuadros que faltan del paso
+C 0xBCE1 los pasos de la nota
+L 0xBCE4 suena_otra
+L 0xBCE7 suena_calla
+L 0xBCEB palabra_de_la_tabla HL = la palabra A de la tabla BC
+C 0xBCEB dos bytes por palabra
+C 0xBCF0 el byte bajo primero
+L 0xBCF3 palabra_de_la_tabla_2
+L 0xBD0E apaga_musica
+C 0xBD0F las tres voces de la musica
+C 0xBD14 la primera de las cinco voces
+L 0xBD18 apaga_voz
+C 0xBD18 bit 2: apagandose
+C 0xBD1C un punto menos cada cinco cuadros y pico
+C 0xBD20 la cuenta para apagarse

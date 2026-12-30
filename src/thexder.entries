@@ -1,0 +1,55 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4004   # INIT
+0x4339   # la rutina de cada cuadro: 0x4060 la mete en H.KEYI (FD9A)
+0x4970   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 0
+0x4b04   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 1
+0x6309   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 2
+0x63a4   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 3
+0x658e   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 4
+0x59c1   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 5
+0x54d4   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 6
+0x5d95   # rutina de cada clase de objeto, jp (hl) en 0x48B1: tabla 0x4971, entrada 8
+0x48b2   # direccion de vuelta que 0x48AB mete en la pila
+0x4bec   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 0
+0x4c58   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 1
+0x4cdd   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 2
+0x4d4a   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 3
+0x4db0   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 4
+0x4de3   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 5
+0x4e4c   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 6
+0x4eb6   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 7
+0x4f3a   # direccion del mando, jp (hl) en 0x4BD9: tabla 0x4BDA, entrada 8
+0x5ba0   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 0
+0x5ba3   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 1
+0x5be7   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 2
+0x5bea   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 3
+0x5c21   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 4
+0x5cf1   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 5
+0x5d0f   # manera de moverse de cada enemigo: 0x5B1C pasa la tabla 0x5B8E a 0x4BCD: tabla 0x5B8E, entrada 7
+0x5d42   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 0
+0x5d50   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 1
+0x5d53   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 2
+0x5d61   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 3
+0x5d64   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 4
+0x5d65   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 5
+0x5d68   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 6
+0x5d76   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 7
+0x5d79   # direccion del enemigo: 0x5B25 pasa la tabla 0x5D30 a 0x4BCD: tabla 0x5D30, entrada 8
+0xbb43   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 0
+0xbb4a   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 1
+0xbb51   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 2
+0xbb71   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 3
+0xbb5a   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 4
+0xbb5e   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 5
+0xbba9   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 6
+0xbb65   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 7
+0xbb69   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 8
+0xbb6d   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 9
+0xbb75   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 10
+0xbb7c   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 11
+0xbb9d   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 12
+0xbbad   # ordenes 80-8D de la musica, jp (hl) en 0xBB26: tabla 0xBB27, entrada 13
+0xbb0c   # direccion de vuelta que 0xBB1B mete en la pila
+0x4662   # leer un byte de la VRAM: nadie la llama
+0x4985   # 0x4BB3 la llama
+0x4bbc   # tres bytes de programa a los que no llega nadie
